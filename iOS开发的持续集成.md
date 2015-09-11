@@ -33,32 +33,12 @@
 
 `xcodebuild -workspace ettNextGen.xcworkspace -list`
 
-输出：
-
-`Information about workspace "ettNextGen":
-    Schemes:
-        AFNetworking
-        DCKeyValueObjectMapping
-        ettFramework
-        ettFramework-ettFramework
-        FMDB
-        IQKeyboardManager
-        Masonry
-        MBProgressHUD
-        MJExtension
-        MJRefresh
-        OCHamcrest
-        OCMockito
-        Pods-ettNextGen
-        ReactiveCocoa
-        SDWebImage
-        SVProgressHUD
-        Toast
-        TPKeyboardAvoiding
-        Unirest
-`
+输出：   
+`Information about workspace "ettNextGen":   
+     Schemes:   
+        AFNetworking   
+        Pods-ettNextGen`
 
 * 配置jenkins：
 
 ![配置scheme](https://github.com/2877206/docs/blob/master/ios/images/jenkins-scheme.png)
-
