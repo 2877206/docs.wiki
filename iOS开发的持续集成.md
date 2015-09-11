@@ -31,6 +31,10 @@
 # 5.4 找不到scheme
 * 查看scheme：
 
+`xcodebuild -list`
+
+如果使用pods，使用这个命令：
+
 `xcodebuild -workspace ettNextGen.xcworkspace -list`
 
 输出：   
