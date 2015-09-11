@@ -29,4 +29,33 @@
 # 5.3 找不到lib
 
 # 5.4 找不到scheme
+查看scheme：
+
+`xcodebuild -workspace ettNextGen.xcworkspace -list`
+`Information about workspace "ettNextGen":
+    Schemes:
+        AFNetworking
+        DCKeyValueObjectMapping
+        ettFramework
+        ettFramework-ettFramework
+        FMDB
+        IQKeyboardManager
+        Masonry
+        MBProgressHUD
+        MJExtension
+        MJRefresh
+        OCHamcrest
+        OCMockito
+        Pods-ettNextGen
+        ReactiveCocoa
+        SDWebImage
+        SVProgressHUD
+        Toast
+        TPKeyboardAvoiding
+        Unirest
+`
+
+配置jenkins：
+
+
 
