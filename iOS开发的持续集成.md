@@ -32,6 +32,9 @@
 * 查看scheme：
 
 `xcodebuild -workspace ettNextGen.xcworkspace -list`
+
+输出：
+
 `Information about workspace "ettNextGen":
     Schemes:
         AFNetworking
