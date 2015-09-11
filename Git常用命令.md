@@ -34,6 +34,28 @@
 
 `$ git checkout tag release-1.0`
 
+### 合并分支
+
+`$ git checkout develop`
+
+`$ git merge feature/task-1`
+
+### 切换到指定版本
+
+`$ git checkout 48c01fc`
+
+### 撤销add
+
+`$ git reset -q file`
+
+### 撤销上一次commit
+
+`$ git reset --soft HEAD^`
+
+### 撤销修改，恢复到最后的commit
+
+`$ git reset --hard`
+
 ### 删除远程分支/Tag
 
 方法1. 删除分支/Tag
@@ -62,4 +84,3 @@ Tag：
 ### 重命名本地分支：
 
 `$ git branch -m name newname`
-
