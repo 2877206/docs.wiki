@@ -1,3 +1,7 @@
+### 查看Git URL
+
+`$ git remote  -v`
+
 ### 获取远程更新
 
 `git pull`
@@ -9,6 +13,26 @@
 ### 查看远程分支
 
 `$ git branch -a`
+
+### 查看本地分支
+
+`$ git branch`
+
+### 创建本地分支
+
+`$ git branch develop`
+
+### 推送本地分支/Tag
+
+`$ git push origin develop`
+
+`$ git push --tags`
+
+### 切换分支/Tag
+
+`$ git checkout develop`
+
+`$ git checkout tag release-1.0`
 
 ### 删除远程分支/Tag
 
@@ -39,9 +63,3 @@ Tag：
 
 `$ git branch -m name newname`
 
-
-### 推送本地分支/Tag：
-
-`$ git push origin develop`
-
-`$ git push --tags`
