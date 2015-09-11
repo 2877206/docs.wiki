@@ -43,3 +43,13 @@
 * 配置jenkins：
 
 ![配置scheme](https://github.com/2877206/docs/blob/master/ios/images/jenkins-scheme.png)
+
+
+# 6. 生成ipa
+## 6.1 Apple Deveploper账号添加测试手机设备号
+## 6.2 生成并使用AD-Hoc证书
+## 6.3 生成安装包
+
+# 7. 上传Nexus
+
+# 8. 下载并安装ipa
