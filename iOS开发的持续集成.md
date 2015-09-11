@@ -57,5 +57,5 @@
 
 配置jenkins：
 
-
+![配置scheme](https://github.com/2877206/docs/blob/master/ios/images/jenkins-scheme.png)
 
