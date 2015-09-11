@@ -29,7 +29,7 @@
 # 5.3 找不到lib
 
 # 5.4 找不到scheme
-查看scheme：
+* 查看scheme：
 
 `xcodebuild -workspace ettNextGen.xcworkspace -list`
 `Information about workspace "ettNextGen":
@@ -55,7 +55,7 @@
         Unirest
 `
 
-配置jenkins：
+* 配置jenkins：
 
 ![配置scheme](https://github.com/2877206/docs/blob/master/ios/images/jenkins-scheme.png)
 
