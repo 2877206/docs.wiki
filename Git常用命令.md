@@ -4,11 +4,11 @@
 
 ### 获取远程更新
 
-`git pull`
+`$ git pull`
 
-`git fetch`
+`$ git fetch`
 
-`git fetch origin tag <tag>`
+`$ git fetch origin tag <tag>`
 
 ### 查看远程分支
 
