@@ -22,13 +22,13 @@
 
 # 5.问题
 
-# 5.1 git访问权限
+## 5.1 git访问权限
 
-# 5.2 sign失败
+## 5.2 sign失败
 
-# 5.3 找不到lib
+## 5.3 找不到lib
 
-# 5.4 找不到scheme
+## 5.4 找不到scheme
 * 查看scheme：
 
 `xcodebuild -list`
