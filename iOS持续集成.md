@@ -61,7 +61,7 @@
 * 命名并生成，点击 _**Gernerate**_；
 * 点击 _**下载**_；
 * 下载到本地，双击安装到XCode。
-
+![生成Provisioning Profiles](https://github.com/2877206/docs/blob/master/ios/images/ad-hoc%20profiles.png)
 
 ## 6.3 生成IPA安装包
 
