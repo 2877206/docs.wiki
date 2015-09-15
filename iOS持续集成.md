@@ -63,7 +63,14 @@
 * 下载到本地，双击安装到XCode。
 ![生成Provisioning Profiles](https://github.com/2877206/docs/blob/master/ios/images/ad-hoc%20profiles.png)
 
-## 6.3 生成IPA安装包
+## 6.3 使用XCode生成IPA安装包
+* 添加Ad-hoc Scheme：如图，选择 Manage Scheme，点击加号添加Scheme，命名Ad-hoc；切换到Ad-hoc Scheme，设备选择iOS，注意不要使用模拟器；
+![添加Scheme](https://github.com/2877206/docs/blob/master/ios/images/adhoc-scheme-1.png?raw=true)
+
+* 创建Ad-hoc Configuration，自Release复制；如图，选择Project；Info；Configurations。点击加号，复制Release，命名Ad-hoc。
+![添加Ad-hoc Configration](https://github.com/2877206/docs/blob/master/ios/images/adhoc-ipa-1.png?raw=true)
+
+## 6.4 Jenkins生成IPA安装包
 
 # 7. 上传Nexus
 
