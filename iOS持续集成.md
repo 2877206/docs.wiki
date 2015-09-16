@@ -102,16 +102,21 @@
 ![jenkins配置4](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-4.png)
 * XCode配置2 
 ![jenkins配置5](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-5.png)
-* 执行shell上传到Nexus，并更新Nexus 索引。
+
+# 7. 上传Nexus
+* jenkins配置执行shell，将ipa上传到Nexus，并更新Nexus 索引。
 
 `tar -C ipa所在绝对路径 -zcvf ipa所在绝对路径/***.tar.gz ipa`
 
 `curl -v -u jenkins用户名:jenkins密码 --upload-file _path_***.tar.gz http://nexus domain/.../appname.tar.gz`
 ![jenkins配置6](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-6.png)
 
-# 7. 上传Nexus
-
 # 8. 下载并安装ipa
+* 登录Nexus下载压缩包，解压安装。
+*  安装
+打开itunes，连接测试设备。
+
+双击ipa，选择安装，同步。
 
 ## 8.1 TestFlight
 
