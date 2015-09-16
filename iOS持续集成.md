@@ -64,11 +64,17 @@
 ![生成Provisioning Profiles](https://github.com/2877206/docs/blob/master/ios/images/ad-hoc%20profiles.png)
 
 ## 6.3 使用XCode生成IPA安装包
-* 创建Ad-hoc Configuration：复制Release。如图，选择Project；Info；Configurations。点击加号，复制Release，命名Ad-hoc。
+* 创建Ad-hoc Configuration：复制Release。如图，选择Project；Info；Configurations。点击加号，复制Release，命名Ad-hoc。Based On Configuration选择_**none**_。
 ![添加Ad-hoc Configration](https://github.com/2877206/docs/blob/master/ios/images/adhoc-ipa-1.png?raw=true)
 
 * 使用ad-hoc provisioning profile。
 项目，Target，Build Settings，Code Signing，Provisioning Profile，选择新建的ad-hoc profile。
+
+* Code Signing
+
+项目，Build Settings，Code Signing，Code Signing Identity，adhoc选择Distribution。
+
+项目，Target，Build Settings，Code Signing，Code Signing Identity，adhoc选择Distribution。
 
 * 添加 Ad-hoc Scheme：如图，选择 Manage Scheme，点击加号添加Scheme，命名Ad-hoc；选择Ad-hoc Scheme，设备选择iOS，注意不要使用模拟器；
 ![添加Scheme](https://github.com/2877206/docs/blob/master/ios/images/adhoc-scheme-1.png?raw=true)
@@ -76,6 +82,13 @@
 * 选择Edit Scheme，Archive Build Configuration使用Ad-hoc。
 
 * 点击Product， Archive，点击Export，选择Ad Hoc Deployment。
+
+
+* 问题：`ld: library not found for -lAFNetworking`
+
+**解决：**
+
+`You have to go to the Project, "Info" tab, "Configurations" section, select the new configuration you just created, and set "Pods.release" of all targets to "None" first. After that, you can run pod install safely.`
 
 ## 6.4 Jenkins生成IPA安装包
 
