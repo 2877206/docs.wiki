@@ -92,11 +92,17 @@
 
 ## 6.4 Jenkins生成IPA安装包
 
+* 项目名称
 ![jenkins配置1](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-1.png)
+* 配置SCM
 ![jenkins配置2](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-2.png)
+* 定时Build
 ![jenkins配置3](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-3.png)
+* XCode配置1
 ![jenkins配置4](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-4.png)
+* XCode配置2 
 ![jenkins配置5](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-5.png)
+* 执行shell上传到Nexus，并更新Nexus 索引。
 ![jenkins配置6](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-6.png)
 
 # 7. 上传Nexus
