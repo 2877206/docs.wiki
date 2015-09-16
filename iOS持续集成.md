@@ -92,6 +92,13 @@
 
 ## 6.4 Jenkins生成IPA安装包
 
+![jenkins配置1](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-1.png)
+![jenkins配置2](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-2.png)
+![jenkins配置3](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-3.png)
+![jenkins配置4](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-4.png)
+![jenkins配置5](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-5.png)
+![jenkins配置6](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-6.png)
+
 # 7. 上传Nexus
 
 # 8. 下载并安装ipa
