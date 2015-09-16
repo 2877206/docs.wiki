@@ -103,6 +103,10 @@
 * XCode配置2 
 ![jenkins配置5](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-5.png)
 * 执行shell上传到Nexus，并更新Nexus 索引。
+
+`tar -C ipa所在绝对路径 -zcvf ipa所在绝对路径/***.tar.gz ipa`
+
+`curl -v -u jenkins用户名:jenkins密码 --upload-file _path_***.tar.gz http://nexus domain/.../appname.tar.gz`
 ![jenkins配置6](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-6.png)
 
 # 7. 上传Nexus
