@@ -129,6 +129,8 @@
 
     测试机从App Store安装TestFlight；接收到测试邀请邮件后，测试机打开邮件点击测试按钮Open in TestFlight；从TestFlight安装应用并测试。
 
+    上传新的测试版本时，注意升级Build号。否则App Store报错：`redundant binary upload`。
+
 
 * 外部测试
 
