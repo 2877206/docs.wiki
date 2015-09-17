@@ -123,9 +123,9 @@
 ## 8.2 TestFlight
 * 内部测试
 
-    iTunes用户与角色管理：中点击加号添加用户，输入姓名、Apple ID，设置为Technical角色，发送iTunes Connect用户邀请。激活账号后，可设为内部测试人员。
+    iTunes_用户与角色_管理：中点击加号`添加用户`，输入姓名、Apple ID，设置为Technical角色，发送iTunes Connect用户邀请。激活账号后，可_设为内部测试人员_。
 
-    回到我的应用，添加新应用或创建新版本；进入新添加的版本，设置内部测试人员；使用XCode或Application Loader上传IPA；iTunes Connect打开新版本TestFlight Beta Testing。
+    回到_我的应用_，添加新应用或创建新版本；进入新添加的版本，设置内部测试人员；使用XCode或Application Loader上传IPA；iTunes Connect打开新版本_TestFlight Beta Testing_。
 
     测试机从App Store安装TestFlight；接收到测试邀请邮件后，测试机打开邮件点击测试按钮Open in TestFlight；从TestFlight安装应用并测试。
 
