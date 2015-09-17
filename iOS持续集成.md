@@ -107,7 +107,7 @@
 
 输出：`appname_2015-09-11_15:50:25_45`
 
-** ipa文件名(1.629，需安装插件Zentimestamp plugin)：`appname_${BUILD_TIMESTAMP}_${BUILD_NUMBER} `
+* ipa文件名(1.629，需安装插件Zentimestamp plugin)：`appname_${BUILD_TIMESTAMP}_${BUILD_NUMBER} `
 
 输出：`appname_2015-09-11_15:50:25_45`
 
@@ -121,10 +121,15 @@
 ![jenkins配置6](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-6.png)
 
 修改文件名增加日期、构建ID、git commit id：
+
 `env`
+
 `_jen_time=$(date +%m%d%H%M) `
+
 `_git_commit=${GIT_COMMIT:0:7}`
+
 `tar -C /Users/user/Documents/Developer/jenkins-dist/appname/ipa -zcvf /Users/user/Documents/Developer/jenkins-dist/appname/ipa/appname.tar.gz *.ipa *.zip`
+
 `curl -v -u jenkinsusername:jenkinspassword --upload-file /Users/appname/Documents/Developer/jenkins-dist/appname/ipa/appname.tar.gz  http://ip/nexus/.../appname/version/appname-$_jen_time-$BUILD_NUMBER-$_git_commit.tar.gz`
 
 # 8. 下载并安装ipa
