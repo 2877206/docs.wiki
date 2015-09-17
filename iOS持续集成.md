@@ -105,14 +105,14 @@
 
 * ipa文件名(1.595)：`appname_${BUILD_ID}_${BUILD_NUMBER} `
 
-输出：`appname_2015-09-11_15:50:25_45`
+输出：`appname_20150911155025_45`
 
 * ipa文件名(1.629，需安装插件Zentimestamp plugin)：`appname_${BUILD_ID}_${BUILD_NUMBER} `
 
 并如图设置：Manage Jenkins，Global properties：
 ![jenkins配置5](https://github.com/2877206/docs/blob/master/ios/images/build_id-1.png)
 
-输出：`appname_2015-09-11_15:50:25_45`
+输出：`appname_20150911155025_45`
 
 # 7. 上传Nexus
 * jenkins配置执行shell，将ipa上传到Nexus，并更新Nexus 索引。
