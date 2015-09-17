@@ -112,13 +112,24 @@
 ![jenkins配置6](https://github.com/2877206/docs/blob/master/ios/images/jenkins-config-6.png)
 
 # 8. 下载并安装ipa
-* 登录Nexus下载压缩包，解压安装。
-*  安装
+## 8.1 Nexus 
+* 登录Nexus下载压缩包，解压。
+*  使用iTunes安装
 
-打开itunes，连接测试设备。
+打开iTunes，连接测试设备。
 
 双击ipa，选择安装，同步。
 
-## 8.1 TestFlight
+## 8.2 TestFlight
+* 内部测试
 
-## 8.2 自建应用
+    iTunes用户与角色管理：中点击加号添加用户，输入姓名、Apple ID，设置为Technical角色，发送iTunes Connect用户邀请。激活账号后，可设为内部测试人员。
+
+    回到我的应用，添加新应用或创建新版本；进入新添加的版本，设置内部测试人员；使用XCode或Application Loader上传IPA；iTunes Connect打开新版本TestFlight Beta Testing。
+
+    测试机从App Store安装TestFlight；接收到测试邀请邮件后，测试机打开邮件点击测试按钮Open in TestFlight；从TestFlight安装应用并测试。
+
+
+* 外部测试
+
+## 8.3 自建应用
