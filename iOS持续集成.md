@@ -158,4 +158,14 @@
 
 * 外部测试
 
+* 使用条件
+
+iOS8以上版本。
+
+不提供上传API，暂时无法集成到CI中。只能使用XCode或Application Loader上传。
+
+不再支持Enterprise (in-house) distribution builds。
+
+对外部测试用户，需发送测试邀请，测试版有30天有效期。
+
 ## 8.3 自建应用
