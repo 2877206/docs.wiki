@@ -1,0 +1,1 @@
+xcodebuild参数添加： PROVISIONING_PROFILE="……"。
