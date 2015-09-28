@@ -33,12 +33,11 @@ Build Numbers 存储在Info.plist，CFBundleVersion (Bundle version)。
 
 /*获取SCM提交次数*/
 
-`$ export GIT_REV=\`git rev-list master | wc -l | awk '{print }'\``
+`$ export GIT_REV=``git rev-list master | wc -l | awk '{print }'``
 
-`$ export SVN_REV=\`svnversion -nc | sed -e 's/^[^:]*://;s/[A-Za-z]//'\``
+`$ export SVN_REV=``svnversion -nc | sed -e 's/^[^:]*://;s/[A-Za-z]//'``
 
 
 /*把版本号加到Info.plist的CFBundleVersion*/
 
 `$ /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${REV}" "${TARGET_BUILD_DIR}"/${INFOPLIST_PATH}`
-
