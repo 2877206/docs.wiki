@@ -26,7 +26,7 @@ Build Numbers 存储在Info.plist，CFBundleVersion (Bundle version)。
 `$ /usr/bin/agvtool new-marketing-version 2.0`
 
 
-/*自动增加Build Number*/
+/*设置Build Number*/
 
 `$ /usr/bin/agvtool new-version -all 2.1`
 
