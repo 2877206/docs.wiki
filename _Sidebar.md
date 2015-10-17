@@ -7,3 +7,5 @@
 [自动化](https://github.com/2877206/docs/wiki/%E8%87%AA%E5%8A%A8%E5%8C%96)
 
 [Linux & Windows Shell](https://github.com/2877206/docs/wiki/Linux-&-Windows-Shell)
+
+[资源 & 参考资料](https://github.com/2877206/docs/wiki/%E8%B5%84%E6%BA%90-&-%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99)
