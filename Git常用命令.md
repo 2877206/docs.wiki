@@ -22,6 +22,12 @@
 
 `$ git branch develop`
 
+### 创建标签
+$ git tag App_V1.0
+
+### 创建附注标签
+$ git tag -a App_V1.0 -m “发布版本”
+
 ### 推送本地分支/Tag
 
 `$ git push origin develop`
