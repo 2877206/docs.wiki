@@ -2,12 +2,11 @@
 
 2. 安装NPM
 
-2.1. 下载后安装：https://github.com/isaacs/npm/tags。
+2.1. 先下载源码：https://github.com/isaacs/npm/tags。
 
 解压后执行：node cli.js install -gf。
 
-
-2.2. 或直接安装：
+2.2. 再升级或安装指定版本：
 
 node cli.js install npm -gf //安装最新版
 
