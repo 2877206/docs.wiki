@@ -1,0 +1,1 @@
+[从剪切版里粘贴图片: HTML5 Clipboard API hacking](https://ruby-china.org/topics/17266)
