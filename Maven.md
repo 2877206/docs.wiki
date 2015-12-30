@@ -1,1 +1,1 @@
-[CentOS安装](http://www.theshell.guru/install-maven-3-3-3-centos-6-7/)
+[CentOS安装Maven](http://www.theshell.guru/install-maven-3-3-3-centos-6-7/)
