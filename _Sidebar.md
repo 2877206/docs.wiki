@@ -14,6 +14,8 @@
 
 [Web & 前端](https://github.com/2877206/docs/wiki/Web%E5%89%8D%E7%AB%AF)
 
+[Redis](https://github.com/2877206/docs/wiki/Redis)
+
 [Maven](https://github.com/2877206/docs/wiki/Maven)
 
 [JDK](https://github.com/2877206/docs/wiki/JDK)
