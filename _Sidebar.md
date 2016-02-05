@@ -16,7 +16,7 @@
 
 [JDK](https://github.com/2877206/docs/wiki/JDK)
 
-[Sakai](https://github.com/2877206/docs/wiki/Sakai)
+[SOA](https://github.com/2877206/docs/wiki/SOA)
 
 [Linux & Windows Shell](https://github.com/2877206/docs/wiki/Linux-&-Windows-Shell)
 
