@@ -1,3 +1,5 @@
+http://www.oschina.net/question/1052667_193426
+
 dubbo分为10层:
 config:配置层
 proxy：服务代理层
