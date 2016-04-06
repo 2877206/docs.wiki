@@ -4,9 +4,7 @@
 
 [命令参考](http://techlog.cn/article/list/10182759)
 
-Key（键）
-
-Key（键）
+## Key（键）
 
 DEL
 
@@ -50,10 +48,8 @@ TYPE
 
 SCAN
 
- 
-String（字符串）
 
-String（字符串）
+## String（字符串）
 
 APPEND
 
@@ -100,9 +96,8 @@ SETRANGE
 STRLEN
 
  
-Hash（哈希表）
 
-Hash（哈希表）
+## Hash（哈希表）
 
 HDEL
 
@@ -132,10 +127,9 @@ HVALS
 
 HSCAN
 
- 
-List（列表）
 
-List（列表）
+
+## List（列表）
 
 BLPOP
 
@@ -171,10 +165,9 @@ RPUSH
 
 RPUSHX
 
- 
-Set（集合）
 
-Set（集合）
+
+## Set（集合）
 
 SADD
 
@@ -206,10 +199,9 @@ SUNIONSTORE
 
 SSCAN
 
- 
-SortedSet（有序集合）
 
-SortedSet（有序集合）
+
+## SortedSet（有序集合）
 
 ZADD
 
@@ -263,9 +255,8 @@ PFCOUNT
 PFMERGE
 
  
-Pub/Sub（发布/订阅）
 
-Pub/Sub（发布/订阅）
+## Pub/Sub（发布/订阅）
 
 PSUBSCRIBE
 
@@ -279,10 +270,9 @@ SUBSCRIBE
 
 UNSUBSCRIBE
 
- 
-Transaction（事务）
 
-Transaction（事务）
+
+## Transaction（事务）
 
 DISCARD
 
@@ -295,9 +285,9 @@ UNWATCH
 WATCH
 
  
-Script（脚本）
 
-Script（脚本）
+
+## Script（脚本）
 
 EVAL
 
@@ -311,10 +301,9 @@ SCRIPT KILL
 
 SCRIPT LOAD
 
- 
-Connection（连接）
 
-Connection（连接）
+
+## Connection（连接）
 
 AUTH
 
@@ -327,9 +316,9 @@ QUIT
 SELECT
 
  
-Server（服务器）
 
-Server（服务器）
+
+## Server（服务器）
 
 BGREWRITEAOF
 
