@@ -14,6 +14,8 @@
 
 [Redis](https://github.com/2877206/docs/wiki/Redis)
 
+[Nginx](https://github.com/2877206/docs/wiki/Nginx)
+
 [JDK](https://github.com/2877206/docs/wiki/JDK)
 
 [SOA](https://github.com/2877206/docs/wiki/SOA)
