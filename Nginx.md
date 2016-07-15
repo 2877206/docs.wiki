@@ -1,4 +1,3 @@
-# nginx
 ## **********install**********
 
 `http://jingyan.baidu.com/article/aa6a2c14dc36640d4d19c47e.html`
@@ -32,17 +31,26 @@
 ## 服务命令
 
 `systemctl start nginx`
+
 `service nginx restart`
+
 `systemctl status nginx.service`
+
 ## 配置
+
 `/etc/nginx/conf.d`
+
 ## 日志 
+
 `/var/log/nginx/log/host.access.log`
+
 ## 测试
+
 `curl http://localhost/index.html`
 
 
 ## **********启用nginx status状态详解**********
+
 `http://www.ttlsa.com/nginx/nginx-status-detail/`
 
 1. 启用nginx status配置
@@ -50,29 +58,45 @@
 在默认主机里面加上location或者你希望能访问到的主机里面。
 
 `server {`
+
     `listen  *:80 default_server;`
+
     `server_name _;`
+
     `location /ngx_status `
+
     `{`
+
         `stub_status on;`
+
         `access_log off;`
+
         `#allow 127.0.0.1;`
+
         `#deny all;`
+
     `}`
+
 `}`
 
 2. 重启nginx
 
 请依照你的环境重启你的nginx
+
 `service nginx restart`
+
 `service nginx restart`
 
 3. 打开status页面
 
 `curl http://127.0.0.1/ngx_status`
+
 `Active connections: 11921 `
+
 `server accepts handled requests`
+
  `11989 11989 11991 `
+
 `Reading: 0 Writing: 7 Waiting: 42`
 
 4. nginx status详解
