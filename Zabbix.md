@@ -1,12 +1,26 @@
+
+# zabbix端口：10051
+# web访问地址：http://localhost/zabbix/
+
 # **Zabbix安装**
 
 * nginx
+
+* freetype:2.6
+
+* jpegsrc.v9b
+
+* libpng-1.6.23
+
+* zlib-1.2.8
+
 * php-5.6.23
+
 * zabbix-3.0.3
 
 
-* zabbix端口：10051
-web访问地址：http://localhost/zabbix/
+
+
 
 
 [官方安装教程](https://www.zabbix.com/documentation/3.0/manual/installation/install#installation_from_sources)
@@ -22,7 +36,8 @@ web访问地址：http://localhost/zabbix/
 
 # **问题**
 
-* 编译php
+### 编译php
+
 `./configure --with-mysql --with-gettext --enable-mbstring --enable-bcmath --enable-sockets --with-gd \`
 
 `--with-zlib-dir=/usr/local/zlib \`
@@ -109,27 +124,3 @@ web访问地址：http://localhost/zabbix/
 `ln -s /usr/include/freetype2/freetype/ /usr/include/freetype`
 
 即可完成安装。
-
-find / -name php-config
-/root/php-5.6.23/scripts/php-config
-/usr/local/bin/php-config
-
-
-find / -name mysql_config
-/etc/alternatives/mysql_config
-/var/lib/alternatives/mysql_config
-/usr/bin/mysql_config
-/usr/lib64/mysql/mysql_config
-
-
-
-
-/usr/local/bin/php-config
-
-./configure --with-jpeg-dir=/usr/local/jpeg --with-php-config=/usr/local/bin/php-config
-./configure --with-jpeg-dir=/usr/local/libpng --with-php-config=/usr/local/bin/php-config
-
-
-
-
-wget http://ftp.twaren.net/Unix/NonGNU/freetype/freetype-2.5.5.tar.gz
