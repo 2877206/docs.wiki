@@ -36,6 +36,8 @@
 ###  **Web端安装**
 `#cp -a zabbix-3.0.3/frontends/php /usr/share/nginx/html/zabbix`
 
+默认用户名/密码：Admin/zabbix
+
 # **问题**
 
 ### 编译php
