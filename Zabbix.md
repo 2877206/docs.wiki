@@ -1,6 +1,10 @@
 
 # zabbix端口：10051
+
+安装位置：/usr/local/sbin
+
 # web访问地址：http://localhost/zabbix/
+
 
 # **Zabbix安装**
 
