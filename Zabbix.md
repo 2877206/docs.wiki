@@ -3,6 +3,9 @@
 
 安装位置：/usr/local/sbin
 
+配置文件：/usr/local/etc
+
+
 # web访问地址：http://localhost/zabbix/
 
 
@@ -28,6 +31,8 @@
 
 
 [官方安装教程](https://www.zabbix.com/documentation/3.0/manual/installation/install#installation_from_sources)
+
+[安装教程](http://www.cnblogs.com/rusking/p/4472794.html)
 
 [安装教程](http://www.linuxtechi.com/install-zabbix-3-0-on-centos-7-rhel-7/)
 
