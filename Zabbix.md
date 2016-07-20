@@ -25,6 +25,8 @@
 
 [官方安装教程](https://www.zabbix.com/documentation/3.0/manual/installation/install#installation_from_sources)
 
+[安装教程](http://www.linuxtechi.com/install-zabbix-3-0-on-centos-7-rhel-7/)
+
 [安装教程](http://www.centoscn.com/image-text/install/2015/0827/6071.html)
 
 [参考：CentOS 7编译安装Nginx、MariaDB、PHP](https://idoseek.com/1111)
