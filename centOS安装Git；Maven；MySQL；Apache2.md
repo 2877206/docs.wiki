@@ -82,6 +82,7 @@ cd $CATALINA_HOME/bin
 
 
 # redis
+https://www.digitalocean.com/community/tutorials/how-to-configure-a-redis-cluster-on-centos-7
 http://sharadchhetri.com/2014/10/04/install-redis-server-centos-7-rhel-7/
 wget -r --no-parent -A 'epel-release-*.rpm' http://dl.fedoraproject.org/pub/epel/7/x86_64/e/
 rpm -Uvh dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-*.rpm
@@ -105,15 +106,65 @@ redis-cli ping
 
 
 # RabbitMQ
+https://www.unixmen.com/install-rabbitmq-server-centos-7/
 yum install erlang
 rpm --import https://www.rabbitmq.com/rabbitmq-release-signing-key.asc
 yum install rabbitmq-server
 Port Access
 
 SELinux and similar mechanisms may prevent RabbitMQ from binding to a port. When that happens, RabbitMQ will fail to start. Make sure the following ports can be opened:
-
+防火墙添加端口：
     4369 (epmd), 25672 (Erlang distribution)
     5672, 5671 (AMQP 0-9-1 without and with TLS)
     15672 (if management plugin is enabled)
     61613, 61614 (if STOMP is enabled)
     1883, 8883 (if MQTT is enabled)
+then, run the following command to allow SELinux to enable RabbitMQ service:
+
+setsebool -P nis_enabled 1
+
+systemctl start rabbitmq-server
+
+systemctl enable rabbitmq-server
+
+Now, check the status of RabbitMQ server using the following commands:
+
+**rabbitmqctl status**
+
+
+Access RabbitMQ management console
+
+RabbitMQ management console will allow you to monitor the server processes via a web browser.
+
+To enable the RabbitMQ management console, run the following command:
+
+ rabbitmq-plugins enable rabbitmq_management
+
+chown -R rabbitmq:rabbitmq /var/lib/rabbitmq/
+
+Now. open your web browser and navigate to the following URL to access your RabbitMQ server management console.
+
+    http://ip-address:15672/
+
+The default user name and password of RabbitMQ Management console is ‘guest’ and ‘guest’ .
+
+However, you can create a new admin user if you want.
+
+To do so, run:
+
+rabbitmqctl add_user mqadmin mqadmin
+
+rabbitmqctl set_user_tags mqadmin administrator
+
+rabbitmqctl set_permissions -p / mqadmin ".*" ".*" ".*"
+
+Enter the username and password to access RabbitMQ web console:
+
+
+
+# zookeeper
+http://linuxsogood.org/1478.html
+http://www.centoscn.com/image-text/config/2015/0827/6063.html
+wget http://mirrors.cnnic.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
+$ mv conf/zoo_sample.cfg conf/zoo.cfg（将zookeeper/conf/目录下zoo_sample.cfg 更名为 zoo.cfg）
+$ ./bin/zkServer.sh start
