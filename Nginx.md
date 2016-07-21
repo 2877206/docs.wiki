@@ -1,6 +1,6 @@
 ## **********install**********
 
-`http://jingyan.baidu.com/article/aa6a2c14dc36640d4d19c47e.html`
+[安装教程](http://jingyan.baidu.com/article/aa6a2c14dc36640d4d19c47e.html)
 
 1.下载对应当前系统版本的nginx包(package)
 
@@ -20,9 +20,9 @@
 
 5.配置
 
-默认的配置文件在 /etc/nginx 路径下，使用该配置已经可以正确地运行nginx；如需要自定义，修改其下的 nginx.conf 等文件即可。
+默认的配置文件在 /etc/nginx/conf.d/default.co 路径下，使用该配置已经可以正确地运行nginx；如需要自定义，修改其下的 nginx.conf 等文件即可。
 
-Web文件/usr/share/nginx/html。
+Web文件**/usr/share/nginx/html**。
 
 6.测试
 
