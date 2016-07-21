@@ -6,7 +6,7 @@ https://www.hkpug.net/2014/09/18/%E5%AE%89%E8%A3%9D-centos-7-%E5%BE%8C%E5%BF%85%
 
 2.添加用户
 # useradd yangyang
-# passwd yangyang
+# passwd 
 
 3.ssh设置
 更改 Port 為 3322 (防止掃瞄Port)
@@ -37,9 +37,10 @@ netstat -tnlp
 netstat -tlp
 
 # iptables -L -n
-
-#!/bin/bash
-PATH=/sbin:/bin:/usr/sbin:/usr/bin; export PATH
+# vi ~/set_iptables.sh
+#!/bin/bash 
+PATH=/sbin:/bin:/usr/sbin:/usr/bin; 
+export PATH
  
 iptables -F
 iptables -X
@@ -64,6 +65,33 @@ iptables -A INPUT -p tcp --dport 29719  -j ACCEPT
  
 ### 儲存設定檔給下次開機使用 ###
 iptables-save > /etc/sysconfig/iptables
+############################################
+PATH=/sbin:/bin:/usr/sbin:/usr/bin; export PATH
+
+iptables -F
+iptables -X
+iptables -Z
+
+iptables -P   INPUT DROP
+iptables -P  OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+
+### enable package of local with connected target ###
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+### icmp open ###
+iptables -A INPUT -p icmp -j ACCEPT
+
+### sshd inter open ###
+iptables -A INPUT -p tcp --dport 80  -j ACCEPT
+iptables -A INPUT -p tcp --dport 29719  -j ACCEPT
+#iptables -A INPUT -p tcp --dport 3322  -j ACCEPT
+#iptables -A INPUT -p tcp --dport 3322  -j ACCEPT
+
+### save for reboot  ###
+iptables-save > /etc/sysconfig/iptables
+
 
 
 5.常用设置
