@@ -1,0 +1,104 @@
+安裝-centos-7-後必做的七件事
+https://www.hkpug.net/2014/09/18/%E5%AE%89%E8%A3%9D-centos-7-%E5%BE%8C%E5%BF%85%E5%81%9A%E7%9A%84%E4%B8%83%E4%BB%B6%E4%BA%8B/
+
+1.修改密码
+# passwd
+
+2.添加用户
+# useradd yangyang
+# passwd yangyang
+
+3.ssh设置
+更改 Port 為 3322 (防止掃瞄Port)
+不允許 root 登入(自己建立另一個新使用者來登入)
+DNS反查關閉(加快登入速度)
+只允許指定的帳號登入(如範例為 yenpai 和 jess)
+SSH 服務的設定檔 /etc/ssh/sshd_config
+[root@localhost ~]# vi /etc/ssh/sshd_config
+Port 3322
+PermitRootLogin no
+UseDNS no
+AllowUsers yenpai jess
+[root@localhost ~]# service sshd restart
+Stopping sshd:                                             [  OK  ]
+Starting sshd:                                             [  OK  ]
+[root@localhost ~]# netstat -ant | grep :3322
+tcp  0  0 0.0.0.0:3322   0.0.0.0:*   LISTEN
+tcp  0  0 :::3322        :::*        LISTEN
+
+4.iptables
+設定完iptables記得必須重新啟動防火牆
+
+service iptables restart 或 /etc/init.d/iptables restart
+查看有打開的Port
+
+netstat -tnlp
+
+netstat -tlp
+
+# iptables -L -n
+
+#!/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin; export PATH
+ 
+iptables -F
+iptables -X
+iptables -Z
+ 
+iptables -P   INPUT DROP
+iptables -P  OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+ 
+### 允許本機和已經建立連線的封包通過 ###
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+ 
+### icmp 全部開放 ###
+iptables -A INPUT -p icmp -j ACCEPT
+ 
+### sshd 內網 開放 ###
+iptables -A INPUT -p tcp --dport 80  -j ACCEPT
+iptables -A INPUT -p tcp --dport 29719  -j ACCEPT
+#iptables -A INPUT -p tcp --dport 3322  -j ACCEPT
+#iptables -A INPUT -p tcp --dport 3322  -j ACCEPT
+ 
+### 儲存設定檔給下次開機使用 ###
+iptables-save > /etc/sysconfig/iptables
+
+
+5.常用设置
+* SELinux
+# sestatus  
+# sed -i '/SELINUX/s/enforcing/disabled/' /etc/selinux/config
+# setenforce 0
+
+### 安裝常用的工具
+* 網路工具
+yum -y install sudo wget openssh-clients
+ 
+* 排程,發信
+yum -y install vixie-cron crontabs postfix
+
+### 設定開機時自動啟用的服務(僅列出習慣會開的服務)	
+chkconfig crond           on
+chkconfig iptables        on
+chkconfig lvm2-monitor    on
+chkconfig messagebus      on
+chkconfig network         on
+chkconfig rsyslog         on
+chkconfig sshd            on
+chkconfig udev-post       on
+
+### 更新所有套件
+yum -y update
+
+###修改語系(通常預設為 UTF8 就可，但也可能需要建構 BIG5 環境)
+vi /etc/sysconfig/i18n
+ 
+#LANG="en_US.UTF-8"
+LANG="en_US"
+SYSFONT="latarcyrheb-sun16"
+
+### 修改本機 tty console (使用網路 SSH 來連，不需開太多的 Console 端)	
+vi /etc/sysconfig/init
+ACTIVE_CONSOLES=/dev/tty[1-2]
