@@ -104,6 +104,217 @@ redis-cli ping
 
 **ss -nlp|grep redis**
 
+The above command is saying that we want redis-benchmark to run in quiet mode, with 1000 total requests, 10 parallel connections and pipeline 5 requests. For more information on running benchmarks for Redis, typing redis-benchmark --help in your terminal will print useful information with examples.
+
+**redis-benchmark -q -n 1000 -c 10 -P 5**
+
+Step 2 — Configure Redis Master
+
+Now that Redis is up and running on our two-Droplet cluster, we have to edit their configuration files. As we will see, there are minor differences between configuring the master server and the slave.
+
+Let's first start with our master.
+
+Open /etc/redis.conf with your favorite text editor:
+
+    sudo vi /etc/redis.conf
+
+Edit the following lines.
+
+Set a sensible value to the keepalive timer for TCP:
+/etc/redis.conf
+
+tcp-keepalive 60
+
+Make the server accessible to anyone on the web by commenting out this line:
+/etc/redis.conf
+
+#bind 127.0.0.1
+
+Given the nature of Redis, and its very high speeds, an attacker may brute force the password without many issues. That is why we recommend uncommenting the requirepass line and adding a complex password (or a complex passphrase, preferably):
+/etc/redis.conf
+
+requirepass your_redis_master_password
+
+Depending on your usage scenario, you may change the following line or not. For the purpose of this tutorial, we assume that no key deletion must occur. Uncomment this line and set it as follows:
+/etc/redis.conf
+
+maxmemory-policy noeviction
+
+Finally, we want to make the following changes, required for backing up data. Uncomment and/or set these lines as shown:
+/etc/redis.conf
+
+appendonly yes
+appendfilename "appendonly.aof"
+
+Save your changes.
+
+Restart the Redis service to reload our configuration changes:
+
+    sudo systemctl restart redis.service
+
+Now that we have the master server ready, let's move on to our slave machine.
+Step 3 — Configure Redis Slave
+
+We need to make some changes that allow our slave server to connect to our master instance:
+
+Open /etc/redis.conf with your favorite text editor:
+
+    sudo vi /etc/redis.conf
+
+Edit the following lines; some settings will be similar to the master's.
+
+Make the server accessible to anyone on the web by commenting out this line:
+/etc/redis.conf
+
+#bind 127.0.0.1
+
+The slave server needs a password as well so we can give it commands (such as INFO). Uncomment this line and set a server password:
+/etc/redis.conf
+
+requirepass your_redis_slave_password
+
+Uncomment this line and indicate the IP address where the master server can be reached, followed by the port set on that machine. By default, the port is 6379:
+/etc/redis.conf
+
+slaveof your_redis_master_ip 6379
+
+Uncomment the masterauth line and provide the password/passphrase you set up earlier on the master server:
+/etc/redis.conf
+
+masterauth your_redis_master_password
+
+Now save these changes, and exit the file. Next, restart the service like we did on our master server:
+
+    sudo systemctl restart redis.service
+
+This will reinitialize Redis and load our modified files.
+
+Connect to Redis:
+
+    redis-cli -h 127.0.0.1 -p 6379 
+
+Authorize with the slave server's password:
+
+    AUTH your_redis_slave_password
+
+At this point we are running a functional master-slave Redis cluster, with both machines properly configured.
+Step 4 — Verify the Master-Slave Replication
+
+Testing our setup will allow us to better understand the behavior of our Redis Droplets, once we want to start scripting failover behavior. What we want to do now is make sure that our configuration is working correctly, and our master is talking with the slave Redis instances.
+
+First, we connect to Redis via our terminal, on the master server:
+
+First connect to the local instance, running by default on port 6379. In case you've changed the port, modify the command accordingly.
+
+    redis-cli -h 127.0.0.1 -p 6379
+
+Now authenticate with Redis with the password you set when configuring the master:
+
+    AUTH your_redis_master_password
+
+And you should get an OK as a response. Now, you only have to run:
+
+    INFO
+
+You will see everything you need to know about the master Redis server. We are especially interested in the #Replication section, which should look like the following output:
+
+Output
+. . .
+
+# Replication
+role:master
+connected_slaves:1
+slave0:ip=111.111.111.222,port=6379,state=online,offset=407,lag=1
+master_repl_offset:407
+repl_backlog_active:1
+repl_backlog_size:1048576
+repl_backlog_first_byte_offset:2
+repl_backlog_histlen:406
+
+. . .
+
+Notice the connected_slaves:1 line, which indicates our other instance is talking with the master Droplet. You can also see that we get the slave IP address, along with port, state, and other info.
+
+Let's now take a look at the #Replication section on our slave machine. The process is the same as for our master server. Log in to the Redis instance, issue the INFO command, and view the output:
+
+Output
+. . .
+
+# Replication
+role:slave
+master_host:111.111.111.111
+master_port:6379
+master_link_status:up
+master_last_io_seconds_ago:3
+master_sync_in_progress:0
+slave_repl_offset:1401
+slave_priority:100
+slave_read_only:1
+connected_slaves:0
+master_repl_offset:0
+repl_backlog_active:0
+repl_backlog_size:1048576
+repl_backlog_first_byte_offset:0
+repl_backlog_histlen:0
+
+. . .
+
+We can see that this machine has the role of slave, is communicating with the master Redis server, and has no slaves of its own.
+Step 5 — Switch to the Slave
+
+Building this architecture means that we also want failures to be handled in such a way that we ensure data integrity and as little downtime as possible for our application. Any slave can be promoted to be a master. First, let's test switching manually.
+
+On a slave machine, we should connect to the Redis instance:
+
+    redis-cli -h 127.0.0.1 -p 6379
+
+Now authenticate with Redis with the password you set when configuring the slave
+
+    AUTH your_redis_slave_password
+
+Turn off slave behavior:
+
+    SLAVEOF NO ONE
+
+The response should be OK. Now type:
+
+    INFO
+
+Look for the # Replication section to find the following output:
+
+Output
+. . .
+
+# Replication
+role:master
+connected_slaves:0
+master_repl_offset:1737
+repl_backlog_active:0
+repl_backlog_size:1048576
+repl_backlog_first_byte_offset:0
+repl_backlog_histlen:0
+
+. . .
+
+As we expected, the slave has turned into a master, and is now ready to accept connections from other machines (if any). We can use it as a temporary backup while we debug our main master server.
+
+If you have multiple slaves that depended on the initial master, they all have to be pointed towards the newly promoted master.
+
+This can be scripted easily, with the following steps needing to be implemented once a failure is detected:
+
+    From the application, send all requests for Redis to a slave machine
+    On that slave, execute the SLAVEOF NO ONE command. Starting with Redis version 1.0.0, this command tells the slave to stop replicating data, and start acting as a master server
+    On all remaining slaves (if any), running SLAVEOF hostname port will instruct them to stop replicating from the old master, discard the now deprecated data completely, and start replicating from the new master. Make sure to replace hostname and port with the correct values, from your newly promoted master
+    After analyzing the issue, you may return to having your initial server as master, if your particular setup requires it
+
+There are many ways of accomplishing the steps explained above. However, it is up to you to implement an adequate solution for your environment, and make sure to test it thoroughly before any actual failures occur.
+Step 6 — Reconnect to the Master
+
+Let's reconnect to the original master server. On the slave server, log in to Redis and execute the following:
+
+    SLAVEOF your_redis_master_ip 6379
+
+If you run the INFO command again, you should see we have returned to the original setup.
 
 # RabbitMQ
 https://www.unixmen.com/install-rabbitmq-server-centos-7/
