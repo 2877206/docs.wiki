@@ -137,3 +137,24 @@
 `ln -s /usr/include/freetype2/freetype/ /usr/include/freetype`
 
 即可完成安装。
+
+
+#### zabbix安装简要步骤
+`# wget zabbix_server`
+`# yum install gcc`
+`# ./cofigure --enable-server --enable-agent`
+`# make && make install`
+
+`# vi /usr/local/etc/zabbix_server.conf`
+`# vi /usr/local/etc/zabbix_agentd.conf`
+
+`# zabbix_agentd`
+`# zabbix_server`
+
+# 测试
+#### zabbix调试
+`zabbix_get -s 127.0.0.1 -k agent.version`
+`zabbix_get -s 192.168.252.133 -k agent.version`
+`zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
+`zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
+`zabbix_sender -z 192.168.252.136 -s centos7-02-zabbix -k a -o a -vv`
