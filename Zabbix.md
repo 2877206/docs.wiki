@@ -155,8 +155,8 @@ http://www.nginx.cn/666.html
 
 # 测试
 #### zabbix调试
-`zabbix_get -s 127.0.0.1 -k agent.version`
-`zabbix_get -s 192.168.252.133 -k agent.version`
-`zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
-`zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
-`zabbix_sender -z 192.168.252.136 -s centos7-02-zabbix -k a -o a -vv`
+`# zabbix_get -s 127.0.0.1 -k agent.version`
+`# zabbix_get -s 192.168.252.133 -k agent.version`
+`# zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
+`# zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
+`# zabbix_sender -z 192.168.252.136 -s centos7-02-zabbix -k a -o a -vv`
