@@ -61,6 +61,8 @@
 
 `--with-freetype-dir=/usr/local/include/freetype2 `
 
+###PHP日志
+http://www.nginx.cn/666.html
 
 [找不到mysql数据库](http://www.cnblogs.com/rusking/p/4471503.html)
 
