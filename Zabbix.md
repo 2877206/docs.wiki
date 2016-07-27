@@ -149,6 +149,13 @@ http://www.nginx.cn/666.html
 即可完成安装。
 
 
+* gd
+`./configure \`
+`-with-zlib-dir=/usr/local/zlib \`
+`--with-png-dir=/usr/local/libpng \`
+`--with-jpeg-dir=/usr/local/jpeg \`
+`--with-freetype-dir=/usr/local/include/freetype2`
+
 #### zabbix安装简要步骤
 
 `# wget zabbix_server`
