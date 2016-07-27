@@ -130,3 +130,15 @@ SYSFONT="latarcyrheb-sun16"
 ### 修改本機 tty console (使用網路 SSH 來連，不需開太多的 Console 端)	
 vi /etc/sysconfig/init
 ACTIVE_CONSOLES=/dev/tty[1-2]
+
+
+
+### 常用命令
+# hostnamectl set-hostname centos7-02
+
+
+
+### 常用日志文件
+
+
+### 常用配置文件
