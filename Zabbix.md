@@ -26,10 +26,6 @@
 * zabbix-3.0.3
 
 
-
-
-
-
 [官方安装教程](https://www.zabbix.com/documentation/3.0/manual/installation/install#installation_from_sources)
 
 [安装教程](http://www.cnblogs.com/rusking/p/4472794.html)
@@ -47,9 +43,9 @@
 
 默认用户名/密码：Admin/zabbix
 
-# **问题**
+#### **问题**
 
-### 编译php
+#### 编译php
 
 `./configure --with-mysql --with-gettext --enable-mbstring --enable-bcmath --enable-sockets --with-gd \`
 
@@ -61,7 +57,20 @@
 
 `--with-freetype-dir=/usr/local/include/freetype2 `
 
-###PHP日志
+#### PHP旧版卸载
+
+`# php -v`
+
+`# yum remove php`
+
+`# rpm -qa|grep php`
+
+`# yum remove php-common.x86_64`
+
+`# php -v`
+
+
+#### PHP日志
 http://www.nginx.cn/666.html
 
 [找不到mysql数据库](http://www.cnblogs.com/rusking/p/4471503.html)
@@ -74,6 +83,7 @@ http://www.nginx.cn/666.html
 
 
 [找不到bcmath/mbstring/gd](http://www.cnblogs.com/rusking/p/4472794.html)
+
 * bcmath
 
 `# phpize`
@@ -89,7 +99,6 @@ http://www.nginx.cn/666.html
 添加：
 
 `extension=/usr/local/lib/php/extensions/no-debug-non-zts-20131226/bcmath.so`
-
 
 * mbstring
 
@@ -129,7 +138,6 @@ http://www.nginx.cn/666.html
 `# extension=/usr/local/lib/php/extensions/no-debug-non-zts-20131226/sockets.so (php5.4版本以上不用加扩展路径)`
 
 
-
 * freetype
 
 先下载、安装freetype。
@@ -142,15 +150,21 @@ http://www.nginx.cn/666.html
 
 
 #### zabbix安装简要步骤
+
 `# wget zabbix_server`
+
 `# yum install gcc`
+
 `# ./cofigure --enable-server --enable-agent`
+
 `# make && make install`
 
 `# vi /usr/local/etc/zabbix_server.conf`
+
 `# vi /usr/local/etc/zabbix_agentd.conf`
 
 `# zabbix_agentd`
+
 `# zabbix_server`
 
 # 测试
