@@ -186,3 +186,7 @@ http://www.nginx.cn/666.html
 `# zabbix_get -s 192.168.252.133 -p 10050 -k agent.ping`
 
 `# zabbix_sender -z 192.168.252.136 -s centos7-02-zabbix -k a -o a -vv`
+
+
+### MySQL
+http://www.ttlsa.com/zabbix/zabbix-monitor-mysql/
