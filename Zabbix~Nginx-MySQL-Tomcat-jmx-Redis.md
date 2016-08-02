@@ -239,6 +239,8 @@ http://www.nginx.cn/666.html
 `# zabbix_sender -z 192.168.252.136 -s centos7-02-zabbix -k a -o a -vv`
 
 
+### Nginx 
+
 ### MySQL
 http://www.ttlsa.com/zabbix/zabbix-monitor-mysql/
 
