@@ -162,7 +162,58 @@ http://www.nginx.cn/666.html
 
 `# yum install gcc`
 
-`# ./cofigure --enable-server --enable-agent`
+`# ./configure --enable-server --enable-agent --with-net-snmp --with-mysql --with-libcurl --with-libxml2 --enable-java`
+
+`Configuration:`
+
+  `Detected OS:           linux-gnu`
+  `Install path:          /usr/local`
+  `Compilation arch:      linux`
+
+  `Compiler:              gcc`
+  `Compiler flags:         -g -O2`
+
+  `Library-specific flags:`
+    `database:               -I/usr/include/mysql`
+    `libXML2:               -I/usr/include/libxml2`
+    `Net-SNMP:               -I/usr/local/include -I/usr/lib64/perl5/CORE -I. -I/usr/include`
+
+  `Enable server:         yes`
+  `Server details:`
+    `With database:         MySQL`
+    `WEB Monitoring:        cURL`
+    `Native Jabber:         no`
+    `SNMP:                  yes`
+    `IPMI:                  no`
+    `SSH:                   no`
+    `TLS:                   no`
+    `ODBC:                  no`
+    `Linker flags:             -L/usr/lib64/mysql        -L/usr/lib64      -rdynamic`
+    `Libraries:               -lmysqlclient      -lxml2    -lnetsnmp      -lcurl -lm -ldl  -lresolv`
+
+  `Enable proxy:          no`
+
+  `Enable agent:          yes`
+  `Agent details:`
+    `TLS:                   no`
+    `Linker flags:              -rdynamic`
+    `Libraries:                 -lcurl -lm -ldl  -lresolv`
+
+  `Enable Java gateway:   yes`
+  `Java gateway details:`
+    `Java compiler:         javac`
+    `Java archiver:         jar`
+
+  `LDAP support:          no`
+  `IPv6 support:          no`
+
+`***********************************************************`
+`*            Now run 'make install'                       *`
+`*                                                         *`
+`*            Thank you for using Zabbix!                  *`
+`*              <http://www.zabbix.com>                    *`
+`***********************************************************`
+
 
 `# make && make install`
 
@@ -190,3 +241,6 @@ http://www.nginx.cn/666.html
 
 ### MySQL
 http://www.ttlsa.com/zabbix/zabbix-monitor-mysql/
+
+###  Tomcat
+http://www.ttlsa.com/zabbix/zabbix-monitor-mutli-jmx-port/
