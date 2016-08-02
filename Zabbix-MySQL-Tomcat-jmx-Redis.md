@@ -255,3 +255,8 @@ java -jar cmdline-jmxclient-0.10.3.jar - 10.2.29.53:12345 java.lang:type=Memory
 
 https://www.zabbix.org/wiki/Docs/howto/zabbix_get_jmx
 ./zabbix_get_jmx.sh localhost 10052 127.0.0.1 12346'jmx[\"java.lang:type=Threading\",ThreadCount]'
+
+
+### redis 03-134
+http://www.361way.com/zabbix-redis-6379/3450.html
+https://github.com/361way/zabbix/blob/master/redis/redis_6379.xml
