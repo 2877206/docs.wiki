@@ -168,3 +168,8 @@ http://www.ttlsa.com/tools/centos-nmap-query-host-port/
 
 ### 系统监控
 yum install -y dstat
+
+
+### nethogs 查看每个进程使用的带宽
+http://www.ttlsa.com/linux/the-nethogs-view-each-process-uses-bandwidth/
+yum install nethogs libpcap-dev libpcap
