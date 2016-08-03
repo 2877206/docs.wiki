@@ -160,3 +160,10 @@ firewall-cmd --zone=public --add-port=80/tcp --permanent
 重启防火墙
 
 firewall-cmd --reload
+
+
+### 端口工具
+yum install nmap
+
+### 系统监控
+yum install -y dstat
