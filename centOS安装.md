@@ -173,3 +173,22 @@ yum install -y dstat
 ### nethogs 查看每个进程使用的带宽
 http://www.ttlsa.com/linux/the-nethogs-view-each-process-uses-bandwidth/
 yum install nethogs libpcap-dev libpcap
+
+
+### iperf
+http://www.ttlsa.com/tools/use-iperf/
+Iperf 是一个网络性能测试工具。Iperf可以测试TCP和UDP带宽质量。Iperf可以测量最大TCP带宽，具有多种参数和UDP特性。Iperf可以报告带宽，延迟抖动和数据包丢失。
+
+
+### 编译环境
+http://www.serveridol.com/2014/06/23/configure-error-c-compiler-cannot-create-executables/
+yum install gcc
+yum install gcc glibc glibc-common
+ yum install  gcc-c++
+ yum install gcc gcc-c++ kernel-devel
+ yum groupinstall "Development Tools"
+
+
+### epel repository
+http://www.cyberciti.biz/faq/installing-rhel-epel-repo-on-centos-redhat-7-x/
+yum install epel-release
