@@ -379,3 +379,5 @@ http://www.centoscn.com/image-text/config/2015/0827/6063.html
 wget http://mirrors.cnnic.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
 $ mv conf/zoo_sample.cfg conf/zoo.cfg（将zookeeper/conf/目录下zoo_sample.cfg 更名为 zoo.cfg）
 $ ./bin/zkServer.sh start
+
+[Zookeeper集群](http://linuxsogood.org/1478.html)
