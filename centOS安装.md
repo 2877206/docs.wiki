@@ -164,6 +164,7 @@ firewall-cmd --reload
 
 ### 端口工具
 yum install nmap
+http://www.ttlsa.com/tools/centos-nmap-query-host-port/
 
 ### 系统监控
 yum install -y dstat
