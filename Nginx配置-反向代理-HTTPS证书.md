@@ -1,3 +1,9 @@
+安全
+http://www.ttlsa.com/nginx/10-tips-to-ensure-the-security-of-nginx/
+
+优化
+http://www.ttlsa.com/nginx/nginx-battle-ready-optimization-guide/
+
 压缩
 ./configure --with-http_gzip_static_module
 http://www.ttlsa.com/nginx/nginx-ngx_http_gzip_static_module/
