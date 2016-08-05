@@ -21,3 +21,6 @@ http://www.v2ex.com/t/202435
 https://github.com/cuber/ngx_http_google_filter_module
 
 
+nginx 编译参数详解(运维不得不看)
+http://www.ttlsa.com/nginx/nginx-configure-descriptions/
+
