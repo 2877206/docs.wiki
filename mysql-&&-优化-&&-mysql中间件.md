@@ -68,6 +68,16 @@ http://www.dlxedu.com/detail/7/478706.html
 
 ![MySQL优化漏斗](https://github.com/2877206/docs/raw/master/images/mysql-op.jpg)
 
+
+**优化慢查有三宝：**
+
+`# pt-query-digest`
+
+`# explain`
+
+`# show profiling`
+
+
 * 硬件层优化（SSD）
 * 系统层优化（CFQ/NOOP/DEADLINE）
 * MySQL自身的优化
