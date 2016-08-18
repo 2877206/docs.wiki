@@ -188,6 +188,22 @@
 
 * 常用配置文件
 
+`# find / -name php-config`
+
+> /root/php-5.6.23/scripts/php-config
+
+> /usr/local/bin/php-config
+
+
+`# find / -name mysql_config`
+
+> /etc/alternatives/mysql_config
+
+> /var/lib/alternatives/mysql_config
+
+> /usr/bin/mysql_config
+
+> /usr/lib64/mysql/mysql_config
 
 
 * [端口工具](http://www.ttlsa.com/tools/centos-nmap-query-host-port/)
