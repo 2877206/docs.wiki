@@ -92,9 +92,11 @@ query_cache_type
 * 业务优化
 所谓的业务优化其实说白了很多时候就是index的优化，我们DBA常说一条慢SQL就能将上面所有的优化都付之一炬，CPU直接打满，RT全都都飙升到500ms甚至1s以上。
 
-优化慢查有三宝：
+**优化慢查有三宝：**
 
-`pt-query-digest explain show profiling`
+`# pt-query-digest`
+`# explain`
+`# show profiling`
 
 首先，使用pt-query-digest可以定位到定位影响最中的慢查是哪条。
 
@@ -222,7 +224,6 @@ https://www.percona.com/doc/percona-toolkit/2.1/index.html#tools
 `# mysql -u root -p  -e"show processlist\G;"| egrep "Host\:" | awk -F: '{ print  }'| sort | uniq -c `
 
 `# mysql -u root -p  --skip-column-names -e"show processlist;"|awk '{print }'|awk -F":" '{print }'|sort|uniq -`
-
 
 
 
