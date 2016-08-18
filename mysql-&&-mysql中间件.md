@@ -116,6 +116,23 @@ yum install perl-Digest-MD5.x86_64
 
 
 
+18、找使用CPU多的用户session
+cpu used by this session
+select a.sid,spid,status,substr(a.program,1,40) prog,a.terminal,osuser,value/60/100 value
+from v$session a,v$process b,v$sesstat c
+where c.statistic#=12 and c.sid=a.sid and a.paddr=b.addr order by value desc;
+
+要统计数据库的连接数，我们通常情况下是统计总数，没有细分到每个IP上。现在要监控每个IP的连接数，实现方式如下：
+select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;
+
+mysql -u root -p  -e"show processlist\G;"| egrep "Host\:" | awk -F: '{ print $2 }'| sort | uniq -c 
+mysql -u root -p  --skip-column-names -e"show processlist;"|awk '{print $3}'|awk -F":" '{print $1}'|sort|uniq -
+
+
+
+
+
+
 
 
 
