@@ -57,7 +57,7 @@
 
 `# vi ~/set_iptables.sh`
 
-> #!/bin/bash 
+> `#!/bin/bash `
 
 > PATH=/sbin:/bin:/usr/sbin:/usr/bin; 
 
@@ -75,31 +75,32 @@
 
 > iptables -P FORWARD ACCEPT
  
-> ### 允許本機和已經建立連線的封包通過 
+> `### 允許本機和已經建立連線的封包通過 `
 
 > iptables -A INPUT -i lo -j ACCEPT
 
 > iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
  
-> ### icmp 全部開放 ##
+> `### icmp 全部開放 ##`
 
 > iptables -A INPUT -p icmp -j ACCEPT
  
-> ### sshd 內網 開放 ##
+> `### sshd 內網 開放 ##`
 
 > iptables -A INPUT -p tcp --dport 80  -j ACCEPT
 
 > iptables -A INPUT -p tcp --dport 29719  -j ACCEPT
 
-> #iptables -A INPUT -p tcp --dport 3322  -j ACCEPT
+> `#iptables -A INPUT -p tcp --dport 3322  -j ACCEPT`
 
-> #iptables -A INPUT -p tcp --dport 3322  -j ACCEPT
+> `#iptables -A INPUT -p tcp --dport 3322  -j ACCEPT`
  
-* ### 儲存設定檔給下次開機使用 ###
-`iptables-save > /etc/sysconfig/iptables`
+* 儲存設定檔給下次開機使用
+`# iptables-save > /etc/sysconfig/iptables`
 
 
 * 直接编辑`/etc/sysconfig/iptables`
+
 > -A INPUT -m state --state NEW -m tcp -p tcp --dport 80-j ACCEPT
 
 > -A INPUT -m state --state NEW -m tcp -p tcp --dport 29719 -j ACCEPT
@@ -111,33 +112,34 @@
 
 ## 防火墙
 
-开启端口
+* 开启端口
 
-`firewall-cmd --zone=public --add-port=80/tcp --permanent`
+`# firewall-cmd --zone=public --add-port=80/tcp --permanent`
 
-`firewall-cmd --permanent --zone=public --add-service=http `
+`# firewall-cmd --permanent --zone=public --add-service=http `
 
-`firewall-cmd --permanent --zone=public --add-service=https `
+`# firewall-cmd --permanent --zone=public --add-service=https `
 
-`firewall-cmd --zone=public --add-port=10052/tcp --permanent `
-
-`firewall-cmd --reload`
-
-
-命令含义：
-
---zone #作用域
-
---add-port=80/tcp #添加端口，格式为：端口/通讯协议
-
---permanent #永久生效，没有此参数重启后失效
-
-重启防火墙
+`# firewall-cmd --zone=public --add-port=10052/tcp --permanent `
 
 `# firewall-cmd --reload`
 
 
-##　5.常用设置/常用命令
+命令含义：
+
+--zone 作用域
+
+--add-port=80/tcp 添加端口，格式为：端口/通讯协议
+
+--permanent 永久生效，没有此参数重启后失效
+
+
+* 重启防火墙
+
+`# firewall-cmd --reload`
+
+
+## 5.常用设置/常用命令
 * SELinux
 
 `# sestatus  `
@@ -148,10 +150,10 @@
 
 ## 安裝常用的工具
 * 網路工具
-`yum -y install sudo wget openssh-clients`
+`# yum -y install sudo wget openssh-clients`
  
 * 排程,發信
-`yum -y install vixie-cron crontabs postfix`
+`# yum -y install vixie-cron crontabs postfix`
 
 * 設定開機時自動啟用的服務(僅列出習慣會開的服務)
 > chkconfig crond           on
@@ -164,12 +166,12 @@
 > chkconfig udev-post       on
 
 * 更新所有套件
-yum -y update
+`# yum -y update`
 
 * 修改語系(通常預設為 UTF8 就可，但也可能需要建構 BIG5 環境)
 `# vi /etc/sysconfig/i18n`
  
-> #LANG="en_US.UTF-8"
+> `#LANG="en_US.UTF-8"`
 > LANG="en_US"
 > SYSFONT="latarcyrheb-sun16"
 
