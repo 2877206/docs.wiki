@@ -191,14 +191,17 @@
 
 
 * [端口工具](http://www.ttlsa.com/tools/centos-nmap-query-host-port/)
+
 `# yum install nmap`
 
 
 * 系统监控
+
 `# yum install -y dstat`
 
 
 * [nethogs 查看每个进程使用的带宽](http://www.ttlsa.com/linux/the-nethogs-view-each-process-uses-bandwidth/)
+
 `# yum install nethogs libpcap-dev libpcap`
 
 
@@ -208,33 +211,47 @@ Iperf 是一个网络性能测试工具。Iperf可以测试TCP和UDP带宽质量
 
 
 * [编译环境](http://www.serveridol.com/2014/06/23/configure-error-c-compiler-cannot-create-executables/)
+
 `# yum install gcc`
+
 `# yum install gcc glibc glibc-common`
+
 `# yum install  gcc-c++`
+
 `# yum install gcc gcc-c++ kernel-devel`
+
 `# yum groupinstall "Development Tools"`
 
 
 * [epel repository](http://www.cyberciti.biz/faq/installing-rhel-epel-repo-on-centos-redhat-7-x/)
+
 `# yum install epel-release`
 
 
 * killall
+
 `# yum install psmisc`
 
 * ifstat 是一个网络流量监测程序。能查看网卡的流出和流入的字节.
+
 `# yum install -y ifstat`
 
 
 * tcpdump
+
 `# yum install tcpdump`
+
 `# tcpdump -i eth1 host 192.168.252.133`
 
 
 
 * [磁盘命令](http://54im.com/linux/cat-system-file-information.html)
-parted
-mount
-df
+
+`# parted`
+
+`# mount`
+
+`# df`
+
 
 *  [yum 安装 remi](http://www.ttlsa.com/yum/linux-remi-repository/ )
