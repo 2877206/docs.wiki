@@ -66,7 +66,7 @@ cluster扩容的时候重做数据的成本。
 
 http://www.dlxedu.com/detail/7/478706.html
 
-![MySQL优化漏斗](docs/images/mysql-op.jpg)
+![MySQL优化漏斗](https://github.com/2877206/docs/raw/master/images/mysql-op.jpg)
 
 * 硬件层优化（SSD）
 * 系统层优化（CFQ/NOOP/DEADLINE）
