@@ -148,7 +148,16 @@
 
 `# setenforce 0`
 
+
 ## 安裝常用的工具
+
+* ifconfig
+
+`# yum search ifconfig`
+
+`# yum install net-tools`
+
+
 * 網路工具
 `# yum -y install sudo wget openssh-clients`
  
