@@ -37,6 +37,50 @@
 [参考：CentOS 7编译安装Nginx、MariaDB、PHP](https://idoseek.com/1111)
 
 
+### php/编译环境准备
+
+`yum install php-bcmath`
+
+`yum install php-mbstring`
+
+`yum -y install libjpeg*`
+
+`yum -y install libpng-*`
+
+`yum install freetype`
+
+`yum install  freetype-devel`
+
+`yum install  gd`
+
+`yum install  gd-devel`
+
+`yum install autoconf`
+
+`yum -y install gd`
+
+`yum -y install gd-devel`
+
+`yum -y install libmcrypt`
+
+`yum -y install libmcrypt-devel`
+
+`yum -y install freetype`
+
+`yum -y install freetype-devel`
+
+`yum -y install libtool-ltdl`
+
+`yum -y install libtool-ltdl-devel`
+
+`yum -y install libjpeg-devel`
+
+`yum -y install libpng-devel`
+
+`yum -y install libmcrypt`
+
+`yum -y install libmcrypt-devel`
+
 
 ###  **Web端安装**
 `#cp -a zabbix-3.0.3/frontends/php /usr/share/nginx/html/zabbix`
