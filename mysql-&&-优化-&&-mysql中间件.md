@@ -1,6 +1,11 @@
 [mysql中间件研究（Atlas，cobar，TDDL）](http://www.guokr.com/blog/475765/)
 
 
+#监控mysql每个ip的连接数
+select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;
+
+
+
 # MySQL InnoDB监控
 http://www.ttlsa.com/mysql/mysql-innodb-monitoring/
 
