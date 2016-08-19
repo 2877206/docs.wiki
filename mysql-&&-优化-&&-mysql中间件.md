@@ -1,6 +1,18 @@
 [mysql中间件研究（Atlas，cobar，TDDL）](http://www.guokr.com/blog/475765/)
 
 
+
+
+# 工具与架构
+
+101个MySQL的调优技巧
+
+http://www.ttlsa.com/mysql/101-mysql-tuning-techniques/
+
+`# SHOW PROCESSLIST`
+
+
+
 #监控mysql每个ip的连接数
 
 `select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;`
@@ -8,6 +20,39 @@
 `# /usr/local/mysql/bin/mysql -u root -h127.0.0.1  -e"show processlist\G;"| egrep "Host\:" | awk -F: '{ print  }'| sort | uniq -c `
 
 `#  /usr/local/mysql/bin/mysql -u root -h127.0.0.1  --skip-column-names -e"show processlist;"|awk '{print }'|awk -F":" '{print }'|sort|uniq -c`
+
+
+
+# MySQL 慢查询日志分析及可视化结果
+
+http://blog.csdn.net/seteor/article/details/24017913
+
+http://www.ttlsa.com/mysql/mysql-slow-query-log-analysis-and-visualization-of-results/
+
+http://keithlan.github.io/2015/07/15/mysqsla/
+
+`# pt-query-digest`  
+
+
+
+# 找使用CPU多的用户session
+
+* cpu used by this session
+
+`select a.sid,spid,status,substr(a.program,1,40) prog,a.terminal,osuser,value/60/100 value `
+`from v$session a,v$process b,v$sesstat c `
+`where c.statistic#=12 and c.sid=a.sid and a.paddr=b.addr order by value desc;`
+
+
+要统计数据库的连接数，我们通常情况下是统计总数，没有细分到每个IP上。现在要监控每个IP的连接数，实现方式如下：
+
+`select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;`
+
+
+`# mysql -u root -p  -e"show processlist\G;"| egrep "Host\:" | awk -F: '{ print  }'| sort | uniq -c `
+
+`# mysql -u root -p  --skip-column-names -e"show processlist;"|awk '{print }'|awk -F":" '{print }'|sort|uniq -`
+
 
 
 # MySQL InnoDB监控
@@ -27,6 +72,48 @@ http://www.ttlsa.com/mysql/mysql-mysqlslap-test/
 `# mysqlslap -a --concurrency=50,100 --number-of-queries 4000 --iterations 5 --debug-info -uroot -p`
 
 
+
+#将MySQL数据迁移到Redis
+http://www.ttlsa.com/database/mysql_data_will_be_migrated_to_redis/
+
+> 案例如下：
+> MySQL数据表结构：
+
+> CREATE TABLE events_all_time (
+>   id int(11) unsigned NOT NULL AUTO_INCREMENT,
+>   action varchar(255) NOT NULL,
+>   count int(11) NOT NULL DEFAULT 0,
+>   PRIMARY KEY (id),
+>   UNIQUE KEY uniq_action (action)
+> );
+> Redis存储结构：
+> HSET events_all_time [action] [count]
+> 下面是重点，能过下面SQL语句将MySQL输出直接变更成redis-cli可接收的格式：
+
+> # vim events_to_redis.sql
+> SELECT CONCAT(
+>   "*4\r\n",
+>   '$', LENGTH(redis_cmd), '\r\n',
+>   redis_cmd, '\r\n',
+>   '$', LENGTH(redis_key), '\r\n',
+>   redis_key, '\r\n',
+>   '$', LENGTH(hkey), '\r\n',
+>   hkey, '\r\n',
+>   '$', LENGTH(hval), '\r\n',
+>   hval, '\r'
+> )
+> FROM (
+>   SELECT
+>   'HSET' as redis_cmd,
+>   'events_all_time' AS redis_key,
+>   action AS hkey,
+>   count AS hval
+>   FROM events_all_time
+> ) AS t
+> 然后用管道符重定向输出即可：
+
+> # mysql stats_db --skip-column-names --raw < events_to_redis.sql | redis-cli --pipe
+> 使用redis内部的数据格式然后走pipeline，比遍历mysql一行一行的写redis快多了!
 
 # MySQL服务器配置参数详解
 
@@ -211,24 +298,9 @@ http://www.ttlsa.com/mysql/mysql_show_status_descriptsions/
 
 
 
-# 工具与架构
-
-101个MySQL的调优技巧
-
-http://www.ttlsa.com/mysql/101-mysql-tuning-techniques/
-
-`# SHOW PROCESSLIST`
 
 
-# MySQL 慢查询日志分析及可视化结果
 
-http://blog.csdn.net/seteor/article/details/24017913
-
-http://www.ttlsa.com/mysql/mysql-slow-query-log-analysis-and-visualization-of-results/
-
-http://keithlan.github.io/2015/07/15/mysqsla/
-
-`# pt-query-digest`  
 
 
 
@@ -250,6 +322,7 @@ http://dev.mysql.com/doc/connector-j/5.1/en/
 
 
 
+
 # MySQL水平分区代理Spock Proxy
 
 http://www.ttlsa.com/mysql/mysql-proxy-spock-proxy-1/
@@ -264,23 +337,3 @@ http://www.cnblogs.com/zhanjindong/p/3472804.html
 https://www.percona.com/doc/percona-toolkit/2.1/index.html#tools
 
 `# yum install perl-Digest-MD5.x86_64`
-
-
-
-# 找使用CPU多的用户session
-
-* cpu used by this session
-
-`select a.sid,spid,status,substr(a.program,1,40) prog,a.terminal,osuser,value/60/100 value `
-`from v$session a,v$process b,v$sesstat c `
-`where c.statistic#=12 and c.sid=a.sid and a.paddr=b.addr order by value desc;`
-
-
-要统计数据库的连接数，我们通常情况下是统计总数，没有细分到每个IP上。现在要监控每个IP的连接数，实现方式如下：
-
-`select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;`
-
-
-`# mysql -u root -p  -e"show processlist\G;"| egrep "Host\:" | awk -F: '{ print  }'| sort | uniq -c `
-
-`# mysql -u root -p  --skip-column-names -e"show processlist;"|awk '{print }'|awk -F":" '{print }'|sort|uniq -`
