@@ -5,6 +5,20 @@
 http://www.ttlsa.com/mysql/mysql-innodb-monitoring/
 
 
+# MySQL基线测试
+
+http://www.ttlsa.com/mysql/mysql-test-for-baseline
+
+
+
+# 性能测试
+
+http://www.ttlsa.com/mysql/mysql-mysqlslap-test/
+
+`# mysqlslap -a --concurrency=50,100 --number-of-queries 4000 --iterations 5 --debug-info -uroot -p`
+
+
+
 # MySQL服务器配置参数详解
 
 http://www.ttlsa.com/mysql/mysql-config-args/
@@ -215,17 +229,7 @@ http://www.ttlsa.com/mysql/mysql-utilities-introduction-and-install/
 
 
 
-# MySQL基线测试
 
-http://www.ttlsa.com/mysql/mysql-test-for-baseline
-
-
-
-# 性能测试
-
-http://www.ttlsa.com/mysql/mysql-mysqlslap-test/
-
-`# mysqlslap -a --concurrency=50,100 --number-of-queries 4000 --iterations 5 --debug-info -uroot -p`
 
 
 
@@ -241,11 +245,6 @@ http://dev.mysql.com/doc/connector-j/5.1/en/
 
 http://www.ttlsa.com/mysql/mysql-proxy-spock-proxy-1/
 
-
-
-# MySQL自带的性能压力测试工具mysqlslap详解
-
-http://www.ttlsa.com/mysql/mysql-mysqlslap-test/
 
 
 
