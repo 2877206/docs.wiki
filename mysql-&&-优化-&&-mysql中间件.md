@@ -2,8 +2,12 @@
 
 
 #监控mysql每个ip的连接数
-select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;
 
+`select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;`
+
+`# /usr/local/mysql/bin/mysql -u root -h127.0.0.1  -e"show processlist\G;"| egrep "Host\:" | awk -F: '{ print  }'| sort | uniq -c `
+
+`#  /usr/local/mysql/bin/mysql -u root -h127.0.0.1  --skip-column-names -e"show processlist;"|awk '{print }'|awk -F":" '{print }'|sort|uniq -c`
 
 
 # MySQL InnoDB监控
