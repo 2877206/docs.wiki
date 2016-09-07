@@ -280,3 +280,7 @@ Iperf 是一个网络性能测试工具。Iperf可以测试TCP和UDP带宽质量
 
 
 *  [yum 安装 remi](http://www.ttlsa.com/yum/linux-remi-repository/ )
+
+
+
+* [CentOS命令行使用shadowsocks代理的方法](http://blog.csdn.net/yanzi1225627/article/details/51121507)
