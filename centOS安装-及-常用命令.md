@@ -138,6 +138,28 @@
 
 `# firewall-cmd --reload`
 
+添加防火墙规则如下：
+
+sudo firewall-cmd --add-port=80/tcp          //http协议基于TCP传输协议，放行80端口
+此时我们可以使用命令，来查看firewalld开放端口情况，前后比较如下：
+
+复制代码
+之前：
+[test@localhost /]$ sudo firewall-cmd --list-all
+public (default)
+  interfaces:
+  sources:
+  services: dhcpv6-client ssh                   //这是默认放行的
+  ports:                                        //这里是空的                                 
+......
+
+之后：
+[test@localhost /]$ sudo firewall-cmd --list-all
+public (default)
+  interfaces:
+  sources:
+  services: dhcpv6-client ssh
+  ports: 80/tcp                                   //这是我们添加规则后的效果
 
 ## 5.常用设置/常用命令
 * SELinux
