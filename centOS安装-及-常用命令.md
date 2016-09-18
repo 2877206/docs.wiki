@@ -306,3 +306,6 @@ Iperf 是一个网络性能测试工具。Iperf可以测试TCP和UDP带宽质量
 
 
 * [CentOS命令行使用shadowsocks代理的方法](http://blog.csdn.net/yanzi1225627/article/details/51121507)
+
+
+* [设置镜像](http://mirrors.163.com/.help/centos.html)
