@@ -1,5 +1,7 @@
 http://docs.graylog.org/en/2.1/pages/installation/manual_setup.html
 
+http://docs.graylog.org/en/2.1/pages/installation.html#system-requirements
+
 
 
 1. Elasticsearch 2.x (2.1.0 or later)
