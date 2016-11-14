@@ -1,3 +1,5 @@
+http://docs.graylog.org/en/2.1/pages/installation/manual_setup.html
+
 
 1. Elasticsearch 2.x (2.1.0 or later)
 1.1.下载tar包，解压。
@@ -28,6 +30,9 @@ elasticsearch.url: "http://localhost:9200"
 
 1.安装
 https://my.oschina.net/imi/blog/754168
+
+pwgen -N 1 -s 96
+
 
 
 
