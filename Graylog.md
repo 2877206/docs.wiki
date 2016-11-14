@@ -1,8 +1,23 @@
-http://docs.graylog.org/en/2.1/pages/installation/manual_setup.html
-
-http://docs.graylog.org/en/2.1/pages/installation.html#system-requirements
-
 http://docs.graylog.org/en/2.1/pages/installation/os/centos.html
+
+http://www.3mc2.com/the-turorail-install-graylog2-under-centos7-linux.html
+
+
+1)服务启动：
+[root@localhost ~]# systemctl start mongod
+[root@localhost ~]# systemctl start elasticsearch
+[root@localhost ~]# systemctl start graylog-server
+2) 开机自启动
+[root@localhost ~]# systemctl enable mongod
+[root@localhost ~]# systemctl enable elasticsearch
+[root@localhost ~]# systemctl enable graylog-server
+3)防火墙配置
+[root@localhost ~]# firewall-cmd --zone=public --add-port=9000/tcp --permanent
+success
+[root@localhost ~]# firewall-cmd --zone=public --add-port=12900/tcp --permanent
+success
+[root@localhost ~]# firewall-cmd --reload
+success
 
 
 1. Elasticsearch 2.x (2.1.0 or later)
