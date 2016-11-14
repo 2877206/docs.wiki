@@ -2,6 +2,7 @@ http://docs.graylog.org/en/2.1/pages/installation/manual_setup.html
 
 http://docs.graylog.org/en/2.1/pages/installation.html#system-requirements
 
+http://docs.graylog.org/en/2.1/pages/installation/os/centos.html
 
 
 1. Elasticsearch 2.x (2.1.0 or later)
@@ -27,8 +28,66 @@ elasticsearch.url: "http://localhost:9200"
 1.6.4.访问http://127.0.0.1:5601/app/marvel点击你的节点，即可看到统计界面。
 
 
-2. MongoDB 2.4 or later (latest stable version is recommended)
-3. Oracle Java SE 8 or later (OpenJDK 8 also works; latest stable update is recommended)
+MongoDB
+Installing MongoDB on CentOS should follow the tutorial for RHEL and CentOS from the MongoDB documentation. First add the repository file /etc/yum.repos.d/mongodb-org-3.2.repo with the following contents:
+
+[mongodb-org-3.2]
+name=MongoDB Repository
+baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/3.2/x86_64/
+gpgcheck=1
+enabled=1
+gpgkey=https://www.mongodb.org/static/pgp/server-3.2.asc
+After that, install the latest release of MongoDB with sudo yum install mongodb-org.
+
+Additionally, run these last steps to start MongoDB during the operating system’s boot and start it right away:
+
+$ sudo chkconfig --add mongod
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable mongod.service
+$ sudo systemctl start mongod.service
+Elasticsearch
+Graylog 2.0.0 and higher requires Elasticsearch 2.x, so we took the installation instructions from the Elasticsearch installation guide.
+
+First install the Elastic GPG key with rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch then add the repository file /etc/yum.repos.d/elasticsearch.repo with the following contents:
+
+[elasticsearch-2.x]
+name=Elasticsearch repository for 2.x packages
+baseurl=https://packages.elastic.co/elasticsearch/2.x/centos
+gpgcheck=1
+gpgkey=https://packages.elastic.co/GPG-KEY-elasticsearch
+enabled=1
+followed by the installation of the latest release with sudo yum install elasticsearch.
+
+Make sure to modify the Elasticsearch configuration file (/etc/elasticsearch/elasticsearch.yml) and set the cluster name to graylog:
+
+cluster.name: graylog
+After you have modified the configuration, you can start Elasticsearch:
+
+$ sudo chkconfig --add elasticsearch
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable elasticsearch.service
+$ sudo systemctl restart elasticsearch.service
+Graylog
+Now install the Graylog repository configuration and Graylog itself with the following commands:
+
+$ sudo rpm -Uvh https://packages.graylog2.org/repo/packages/graylog-2.1-repository_latest.rpm
+$ sudo yum install graylog-server
+Follow the instructions in your /etc/graylog/server/server.conf and add password_secret and root_password_sha2. These settings are mandatory and without them, Graylog will not start!
+
+You need to use the following command to create your root_password_sha2:
+
+echo -n yourpassword | sha256sum
+To be able to connect to Graylog you should set rest_listen_uri and web_listen_uri to the public host name or a public IP address of the machine you can connect to. More information about these settings can be found in Configuring the web interface.
+
+Note
+
+If you’re operating a single-node setup and would like to use HTTPS for the Graylog web interface and the Graylog REST API, it’s possible to use NGINX or Apache as a reverse proxy.
+The last step is to enable Graylog during the operating system’s startup:
+
+$ sudo chkconfig --add graylog-server
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable graylog-server.service
+$ sudo systemctl start graylog-server.service
 
 
 1.安装
