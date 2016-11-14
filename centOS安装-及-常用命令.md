@@ -363,3 +363,24 @@ init 6
 sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config  
 # 临时禁用，不需要重启
 setenforce 0  
+
+http://www.111cn.net/sys/CentOS/93489.htm
+https://linux.cn/thread-14797-1-1.html
+pwgen
+1.生成一个长度为10字符的任意的唯一密码：
+[root@joesfriend ~]# pwgen 10 1
+密码：
+pwgen -N 1 -s 96
+
+echo -n yourpassword | shasum -a 256
+
+
+找不到包，安装扩展包：
+这里使用yum安装 ： yum install pwgen
+这里安装pwgen的话会报错：
+No package php-mcrypt available.
+Error: Nothing to do
+处理方法也很简单，更新epel即可。
+yum  install epel-release  //扩展包更新包
+yum  update //更新yum源
+这时候再在终端输入： yum install pwgen 即可安装成功。
