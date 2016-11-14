@@ -67,13 +67,12 @@ If you change the user that runs the MongoDB process, you must modify the access
 
 Procedure
 
-1
-Start MongoDB.
+## 1 Start MongoDB.
 You can start the mongod process by issuing the following command:
 
-sudo service mongod start
-2
-Verify that MongoDB has started successfully
+`# sudo service mongod start`
+
+## 2 Verify that MongoDB has started successfully
 You can verify that the mongod process has started successfully by checking the contents of the log file at /var/log/mongodb/mongod.log for a line reading
 
 [initandlisten] waiting for connections on port <port>
@@ -81,21 +80,21 @@ where <port> is the port configured in /etc/mongod.conf, 27017 by default.
 
 You can optionally ensure that MongoDB will start following a system reboot by issuing the following command:
 
-sudo chkconfig mongod on
-3
-Stop MongoDB.
+`# sudo chkconfig mongod on`
+
+## 3 Stop MongoDB.
 As needed, you can stop the mongod process by issuing the following command:
 
-sudo service mongod stop
-4
-Restart MongoDB.
+`# sudo service mongod stop`
+
+## 4 Restart MongoDB.
 You can restart the mongod process by issuing the following command:
 
-sudo service mongod restart
+`# sudo service mongod restart`
+
 You can follow the state of the process for errors or important messages by watching the output in the /var/log/mongodb/mongod.log file.
 
-5
-Begin using MongoDB.
+## 5 Begin using MongoDB.
 To help you start using MongoDB, MongoDB provides Getting Started Guides in various driver editions. See Getting Started for the available editions.
 
 Before deploying MongoDB in a production environment, consider the Production Notes document.
