@@ -170,6 +170,9 @@ public (default)
 
 `# setenforce 0`
 
+如果要彻底禁用SELinux 需要在/etc/sysconfig/selinux中设置参数selinux=0 ，或者在/etc/grub.conf中添加这个参数
+
+/usr/bin/setstatus -v
 
 ## 安裝常用的工具
 
