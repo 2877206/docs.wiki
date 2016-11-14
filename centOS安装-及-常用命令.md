@@ -336,3 +336,30 @@ $ sudo systemctl start mongod.service
 
 
 * [设置镜像](http://mirrors.163.com/.help/centos.html)
+
+
+
+一、关闭防火墙
+1、重启后永久性生效：
+开启：chkconfig iptables on
+关闭：chkconfig iptables off
+2、即时生效，重启后失效：
+开启：service iptables start
+关闭：service iptables stop
+在开启了防火墙时，做如下设置，开启相关端口，修改 /etc/sysconfig/iptables 文件，添加以下内容：
+-A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT   #允许80端口通过防火墙
+-A INPUT -m state --state NEW -m tcp -p tcp --dport 3306 -j ACCEPT   #允许3306端口通过防火墙
+备注：很多网友把这两条规则添加到防火墙配置的最后一行，导致防火墙启动失败，
+正确的应该是添加到默认的22端口这条规则的下面
+ 
+二、关闭SELinux
+vim /etc/selinux/config  # 改为 SELINUX=disabled
+# 保存退出，重启服务器
+init 6
+ 
+ 
+禁用SeLinux
+#永久禁用，需要重启生效。
+sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config  
+# 临时禁用，不需要重启
+setenforce 0  
