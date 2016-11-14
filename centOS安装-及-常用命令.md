@@ -301,6 +301,11 @@ Iperf 是一个网络性能测试工具。Iperf可以测试TCP和UDP带宽质量
 `# df`
 
 
+* zip/unzip
+
+yum install zip unzip -y
+
+
 *  [yum 安装 remi](http://www.ttlsa.com/yum/linux-remi-repository/ )
 
 
