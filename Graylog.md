@@ -1,6 +1,7 @@
 http://docs.graylog.org/en/2.1/pages/installation/manual_setup.html
 
 
+
 1. Elasticsearch 2.x (2.1.0 or later)
 1.1.下载tar包，解压。
 1.2.编辑修改主机地址：config/elasticsearch.yml。
