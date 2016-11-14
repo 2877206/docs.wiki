@@ -312,6 +312,10 @@ rpm -qa package-name
 rpm -ev package-name
 
 
+# tar
+tar -zxvf
+tar -zcvf
+
 *  [yum 安装 remi](http://www.ttlsa.com/yum/linux-remi-repository/ )
 
 
