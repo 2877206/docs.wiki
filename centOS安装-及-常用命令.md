@@ -450,12 +450,16 @@ systemctl status elasticsearch
 创建一个kibana.service文件。
 
 `cat > /etc/systemd/system/kibana.service <<EOF`
+
 `[Service]`
+
 `ExecStart=/usr/local/kibana/bin/kibana`
 
 
 `[Install]`
+
 `WantedBy=multi-user.target`
+
 `EOF`
 
 启动kibana服务
@@ -473,10 +477,16 @@ yum install nmap-ncat.x86_64
 
 
 # nxlog service
-cat > /etc/systemd/system/kibana.service <<EOF 
+cat > /etc/systemd/system/nxlog.service <<EOF 
 [Service] 
 ExecStart=/usr/bin/nxlog
 
 [Install] 
 WantedBy=multi-user.target 
 EOF
+
+`systemctl enable nxlog`
+
+`systemctl start nxlog` 
+
+`systemctl status nxlog`
