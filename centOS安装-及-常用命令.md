@@ -490,3 +490,19 @@ EOF
 `systemctl start nxlog` 
 
 `systemctl status nxlog`
+
+
+
+CentOS
+The same on a RedHat based system:
+
+$ sudo service nxlog stop
+$ sudo chkconfig --del nxlog
+$ sudo gpasswd -a nxlog root
+$ sudo chown -R nxlog.nxlog /var/spool/collector-sidecar/nxlog
+
+$ sudo rpm -i collector-sidecar-0.0.9-1.x86_64.rpm
+Activate the Sidecar as a system service:
+
+$ sudo graylog-collector-sidecar -service install
+$ sudo systemctl start collector-sidecar
