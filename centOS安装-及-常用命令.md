@@ -465,3 +465,8 @@ systemctl status elasticsearch
 `systemctl start kibana` 
 
 `systemctl status kibana`
+
+
+
+# nc
+yum install telnet
