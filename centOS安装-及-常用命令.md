@@ -412,3 +412,11 @@ yum针对软件包操作常用命令：
 命令：yum info extras 
 12.列出软件包提供哪些文件 
 命令：yum provides
+
+
+# 编辑服务
+
+systemctl daemon-reload
+systemctl enable elasticsearch.service
+systemctl start elasticsearch
+systemctl status elasticsearch
