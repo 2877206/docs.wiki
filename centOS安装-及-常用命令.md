@@ -469,4 +469,4 @@ systemctl status elasticsearch
 
 
 # nc
-yum install telnet
+yum install nmap-ncat.x86_64
