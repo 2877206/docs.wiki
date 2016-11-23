@@ -420,3 +420,48 @@ systemctl daemon-reload
 systemctl enable elasticsearch.service
 systemctl start elasticsearch
 systemctl status elasticsearch
+
+
+# RPM 查看Elasticsearch的配置文件
+
+`# rpm -qc elasticsearch`
+
+
+# 查看端口使用情况
+
+`# netstat -nltp`
+
+
+# 在使用9200和9300端口，防火墙打开端口
+
+`# firewall-cmd --permanent --add-port={9200/tcp,9300/tcp}`
+
+`# firewall-cmd --reload`
+
+
+# 查看防火墙端口情况
+
+`# firewall-cmd --list-all`
+
+
+
+# 创建service启动文件
+
+创建一个kibana.service文件。
+
+`cat > /etc/systemd/system/kibana.service <<EOF`
+`[Service]`
+`ExecStart=/usr/local/kibana/bin/kibana`
+
+
+`[Install]`
+`WantedBy=multi-user.target`
+`EOF`
+
+启动kibana服务
+
+`systemctl enable kibana`
+
+`systemctl start kibana` 
+
+`systemctl status kibana`
