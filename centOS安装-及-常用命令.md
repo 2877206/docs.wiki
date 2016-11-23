@@ -470,3 +470,13 @@ systemctl status elasticsearch
 
 # nc
 yum install nmap-ncat.x86_64
+
+
+# nxlog service
+cat > /etc/systemd/system/kibana.service <<EOF 
+[Service] 
+ExecStart=/usr/bin/nxlog
+
+[Install] 
+WantedBy=multi-user.target 
+EOF
