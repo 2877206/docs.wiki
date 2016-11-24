@@ -111,9 +111,31 @@ https://my.oschina.net/imi/blog/754168
 pwgen -N 1 -s 96
 
 
-
+# graylog 测试
 # 1，TCP报文日志
 `# echo `date` | nc 192.168.1.135 33333`
+
+
+
+任何安装nc的Linux机器上执行：
+
+echo `date` | nc 10.0.0.11 5555
+浏览器的http://10.0.0.11:9000/登录后首页 ，点击第三行绿色搜索按钮，看到一条新消息：
+
+Timestamp Source Message 
+2015-05-22 08:49:15.280 10.0.0.157  2015年 05月 22日 星期五 16:48:28 CST
+说明安装已成功！！
+
+4.2 进入 System > Inputs > Inputs in Cluster > GELF HTTP | Launch new input
+取名"http 12201" 完成创建
+任何安装curl的Linux机器上执行：
+
+curl -XPOST http://10.0.0.11:12201/gelf  -p0 -d '{"short_message":"Hello there", "host":"example.org", "facility":"test", "_foo":"bar"}'
+浏览器的http://10.0.0.11:9000/登录后首页 ，点击第三行绿色搜索按钮，看到一条新消息：
+
+Timestamp Source Message 
+2015-05-22 08:49:15.280 10.0.0.157  Hello there
+说明GELF HTTP Input设置成功！！
 
 
 
