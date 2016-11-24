@@ -3,6 +3,9 @@ http://docs.graylog.org/en/2.1/pages/installation/os/centos.html
 http://www.3mc2.com/the-turorail-install-graylog2-under-centos7-linux.html
 
 
+https://testerhome.com/topics/3026
+
+
 1)服务启动：
 [root@localhost ~]# systemctl start mongod
 [root@localhost ~]# systemctl start elasticsearch
@@ -139,4 +142,212 @@ Timestamp Source Message
 
 
 
+发送日志到Graylog服务器
 
+使用http协议发送：
+
+http://docs.graylog.org/en/1.1/pages/sending_data.html#gelf-via-http
+
+curl -XPOST http://graylog.example.org:12202/gelf -p0 -d '{"short_message":"Hello there", "host":"example.org", "facility":"test", "_foo":"bar"}'
+使用tcp协议发送
+
+http://docs.graylog.org/en/1.1/pages/sending_data.html#raw-plaintext-inputs
+
+echo "hello, graylog" | nc graylog.example.org 5555
+结合inotifywait收集nginx日志
+
+gather-nginx-log.sh
+
+#!/bin/bash
+app=nginx
+node=$HOSTNAME
+log_file=/var/log/nginx/nginx.log
+graylog_server_ip=10.0.0.11
+graylog_server_port=12201
+
+while inotifywait -e modify $log_file; do
+    last_size=`cat ${app}.size`
+    curr_size=`stat -c%s $log_file`
+    echo $curr_size > ${app}.size
+    count=`echo "$curr_size-$last_size" | bc`
+    python read_log.py $log_file ${last_size} $count | sed 's/"/\\\\\"/g' > ${app}.new_lines
+    while read line
+    do
+        if echo "$line" | grep "^20[0-9][0-9]-[0-1][0-9]-[0-3][0-9]" > /dev/null; then
+            seconds=`echo "$line" | cut -d ' ' -f 6`
+            spend_ms=`echo "${seconds}*1000/1" | bc`
+            http_status=`echo "$line" | cut -d ' ' -f 2`
+            echo "http_status -- $http_status"
+            prefix_number=${http_status:0:1}
+            if [ "$prefix_number" == "5" ]; then
+                level=3 #ERROR
+            elif [ "$prefix_number" == "4" ]; then
+                level=4 #WARNING
+            elif [ "$prefix_number" == "3" ]; then
+                level=5 #NOTICE
+            elif [ "$prefix_number" == "2" ]; then
+                level=6 #INFO
+            elif [ "$prefix_number" == "1" ]; then
+                level=7 #DEBUG
+            fi
+            echo "level -- $level"
+            curl -XPOST http://${graylog_server_ip}:${graylog_server_port}/gelf -p0 -d "{\"short_mess
+sage\":\"$line\", \"host\":\"${app}\", \"level\":${level}, \"_node\":\"${node}\", \"_spend_msecs\":$
+{spend_ms}, \"_http_status\":${http_status}}"
+            echo "gathered -- $line"
+        fi
+    done < ${app}.new_lines
+done                                                                       
+read_log.py
+
+#!/usr/bin/python
+#coding=utf-8
+import sys
+import os
+
+if len(sys.argv) < 4:
+  print "Usage: %s /path/of/log/file print_from count" % (sys.argv[0])
+  print "Example: %s /var/log/syslog 90000 100" % (sys.argv[0])
+  sys.exit(1)
+
+filename = sys.argv[1]
+if (not os.path.isfile(filename)):
+  print "%s not existing!!!" % (filename)
+  sys.exit(1)
+
+filesize = os.path.getsize(filename)
+
+position = int(sys.argv[2])
+if (filesize < position):
+  print "log file may cut by logrotate.d, print log from begin!" % (position,filesize)
+  position = 0
+
+count = int(sys.argv[3])
+fo = open(filename, "r")
+
+fo.seek(position, 0)
+content = fo.read(count)
+print content.strip()
+
+# Close opened file
+fo.close()
+5秒一次收集iotop日志，找出高速读写磁盘的进程
+
+#!/bin/bash
+app=iotop
+node=$HOSTNAME
+graylog_server_ip=10.0.0.11
+graylog_server_port=12201
+
+while true; do
+    sudo /usr/sbin/iotop -b -o -t -k -q -n2 | sed 's/"/\\\\\"/g' > /dev/shm/graylog_client.${app}.new_lines
+    while read line; do
+        if echo "$line" | grep "^[0-2][0-9]:[0-5][0-9]:[0-5][0-9]" > /dev/null; then
+            read -a WORDS <<< $line
+            epoch_seconds=`date --date="${WORDS[0]}" +%s.%N`
+            pid=${WORDS[1]}
+            read_float_kps=${WORDS[4]}
+            read_int_kps=${read_float_kps%.*}
+            write_float_kps=${WORDS[6]}
+            write_int_kps=${write_float_kps%.*}
+
+            command=${WORDS[12]}
+            if [ "$command" == "bash" ] && (( ${#WORDS[*]} > 13 )); then
+                pname=${WORDS[13]}
+            elif [ "$command" == "java" ] && (( ${#WORDS[*]} > 13 )); then
+                arg0=${WORDS[13]} 
+                pname=${arg0#*=}
+            else
+                pname=$command
+            fi
+
+            curl --connect-timeout 1 -s -XPOST http://${graylog_server_ip}:${graylog_server_port}/gelf -p0 -d "{\"timestamp\":$epoch_seconds, \"short_message\":\"${line::200}\", \"full_message\":\"$line\", \"host\":\"${app}\", \"_node\":\"${node}\", \"_pid\":${pid}, \"_read_kps\":${read_int_kps}, \"_write_kps\":${write_int_kps}, \"_pname\":\"${pname}\"}"
+        fi 
+    done < /dev/shm/graylog_client.${app}.new_lines
+    sleep 4 
+done
+收集android app日志
+
+device.env
+
+export device=4b13c85c
+export app=com.tencent.mm
+export filter="\( I/ServerAsyncTask2(\| W/\| E/\)"
+
+export graylog_server_ip=10.0.0.11
+export graylog_server_port=12201
+adblog.sh
+
+#!/bin/bash
+. ./device.env
+adb -s $device logcat -v time *:I | tee -a adb.log
+gather-androidapp-log.sh
+
+#!/bin/bash
+. ./device.env
+log_file=./adb.log
+node=$device
+
+if [ ! -f $log_file ]; then
+    echo $log_file not exist!!
+    echo 0 > ${app}.size
+    exit 1
+fi
+
+if [ ! -f ${app}.size ]; then
+    curr_size=`stat -c%s $log_file`
+    echo $curr_size > ${app}.size
+fi
+while inotifywait -qe modify $log_file > /dev/null; do
+    last_size=`cat ${app}.size`
+    curr_size=`stat -c%s $log_file`
+    echo $curr_size > ${app}.size
+    pids=`./getpids.py $app $device`
+    if [ "$pids" == "" ]; then
+        continue
+    fi
+    count=`echo "$curr_size-$last_size" | bc`
+    python read_log.py $log_file ${last_size} $count | grep "$pids" | sed 's/"/\\\\\"/g' | sed 's/\t/　　　　/g' > ${app}.new_lines
+    #echo "${app}.new_lines lines: `wc -l ${app}.new_lines`"
+    while read line
+    do
+        if echo "$line" | grep "$filter" > /dev/null; then
+            priority=${line:19:1}
+            if [ "$priority" == "F" ]; then
+                level=1 #ALERT
+            elif [ "$priority" == "E" ]; then
+                level=3 #ERROR
+            elif [ "$priority" == "W" ]; then
+                level=4 #WARNING
+            elif [ "$priority" == "I" ]; then
+                level=6 #INFO
+            fi 
+            #echo "level -- $level"
+            curl -XPOST http://${graylog_server_ip}:${graylog_server_port}/gelf -p0 -d "{\"short_message\":\"$line\", \"host\":\"${app}\", \"level\":${level}, \"_node\":\"${node}\"}"
+            echo "GATHERED -- $line"
+        #else
+            #echo "ignored -- $line"
+        fi 
+    done < ${app}.new_lines
+done
+get_pids.py
+
+#!/usr/bin/python
+import sys
+import os
+import commands
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print sys.argv[0]+" packageName device"
+        sys.exit()
+    device = sys.argv[2]
+    cmd = "adb -s "+device+" shell ps | grep "+sys.argv[1]+" | cut -c11-15"
+    output = commands.getoutput(cmd)
+    if output == "":
+        sys.exit()
+    originpids = output.split("\n")
+    strippids = map((lambda pid: int(pid,10)), originpids)
+    pids = map((lambda pid: "%5d" %pid), strippids)
+    pattern = "\(("+")\|(".join(pids)+")\)"
+    print pattern
