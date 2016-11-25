@@ -351,3 +351,8 @@ if __name__ == "__main__":
     pids = map((lambda pid: "%5d" %pid), strippids)
     pattern = "\(("+")\|(".join(pids)+")\)"
     print pattern
+
+
+
+log4j
+https://marketplace.graylog.org/addons/a3c8bbdf-6b47-43fe-8298-f259db85fc59
