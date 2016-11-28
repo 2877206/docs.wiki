@@ -374,6 +374,7 @@ Enter the username and password to access RabbitMQ web console:
 
 
 # zookeeper
+http://wangshirufeng.iteye.com/blog/2279578 （服务）
 http://linuxsogood.org/1478.html
 http://www.centoscn.com/image-text/config/2015/0827/6063.html
 wget http://mirrors.cnnic.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
@@ -381,3 +382,35 @@ $ mv conf/zoo_sample.cfg conf/zoo.cfg（将zookeeper/conf/目录下zoo_sample.cf
 $ ./bin/zkServer.sh start
 
 [Zookeeper集群](http://linuxsogood.org/1478.html)
+
+
+
+# gradle 
+
+https://gradle.org/gradle-download/
+
+curl -s https://get.sdkman.io | bash
+
+sdk install gradle 3.2.1
+
+查看可用的sdk 版本
+
+$ sdk list gradle　
+
+指定临时版本：仅当前终端生效
+
+$　sdk user gradle 3.2.1
+
+显示当前使用的版本：
+
+$ 　sdk current gradle 
+
+
+
+# scala
+
+https://www.scala-lang.org/documentation/getting-started.html
+
+Unix	$SCALA_HOME	/usr/local/share/scala
+ 	$PATH	$PATH:$SCALA_HOME/bin
+
