@@ -533,6 +533,53 @@ mount /dev/cdrom /mnt/cdrom
 
 # 创建服务
 
+# 添加启动命令
+
+向/etc/rc.local中添加/usr/local/zookeeper-3.4.6/bin/zkServer.sh start保存退出之后重启系统
+
+
+方法二：
+添加服务的方式启动zookeeper
+step1: 进入到/etc/rc.d/init.d/目录下
+Js代码  收藏代码
+cd /etc/rc.d/init.d   
+ 
+step2:新建zookeeper文件
+Js代码  收藏代码
+touch zookeeper  
+ 
+step3:给zookeeper添加可执行权限
+Js代码  收藏代码
+chmod +x zookeeper  
+ 
+step4:编辑zookeeper 添加如下内容
+Js代码  收藏代码
+#!/bin/bash  
+#chkconfig:2345 20 90  
+#description:zookeeper  
+#processname:zookeeper  
+case $1 in  
+ start) su root /usr/local/zookeeper-3.4.6/bin/zkServer.sh start;;  
+ stop) su root /usr/local/zookeeper-3.4.6/bin/zkServer.sh stop;;  
+ status) su root /usr/local/zookeeper-3.4.6/bin/zkServer.sh status;;  
+ restart) su root /usr/local/zookeeper-3.4.6/bin/zkServer.sh restart;;  
+ *)  echo "require start|stop|status|restart"  ;;  
+esac  
+ 
+step5:要添加服务
+Js代码  收藏代码
+chkconfig --add zookeeper  
+ 
+step6:现在可以用下面命令来启动停止zookeeper服务
+Js代码  收藏代码
+service zookeeper start/stop  
+ 
+step7:设置为开机启动
+Js代码  收藏代码
+chkconfig zookeeper on  
+
+
+
 ## 创建service启动文件
 
 创建一个kibana.service文件。
@@ -565,3 +612,11 @@ $ sudo service nxlog stop $ sudo chkconfig --del nxlog
 # 查看服务
 
 chkconfig --list
+
+
+
+# Update the CentOS 7 system
+
+Use the command below to update your system to the latest stable status:
+
+sudo yum update -y && sudo reboot
