@@ -529,3 +529,34 @@ mount /dev/cdrom /mnt/cdrom
 
 或者
 `# yum -y install open-vm-tools`
+
+
+# 创建服务
+
+## 创建service启动文件
+
+创建一个kibana.service文件。
+
+cat > /etc/systemd/system/kibana.service <<EOF
+
+[Service]
+
+ExecStart=/usr/local/kibana/bin/kibana
+
+[Install]
+
+WantedBy=multi-user.target
+
+EOF
+
+启动kibana服务
+
+systemctl enable kibana
+
+systemctl start kibana
+
+systemctl status kibana
+
+# 删除服务
+
+$ sudo service nxlog stop $ sudo chkconfig --del nxlog
