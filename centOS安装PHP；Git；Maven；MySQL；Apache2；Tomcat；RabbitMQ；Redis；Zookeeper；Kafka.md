@@ -457,3 +457,18 @@ Hello Kafka！
 bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic test --from-beginning
 Hello world!
 Hello Kafka!
+
+单机多broker 集群配置
+
+利用单节点部署多个broker。 不同的broker 设置不同的 id，监听端口及日志目录。 例如：
+
+cp config/server.properties config/server-1.properties 
+编辑配置：
+
+config/server-1.properties:
+    broker.id=1
+    port=9093
+    log.dir=/tmp/kafka-logs-1
+启动Kafka服务：
+
+bin/kafka-server-start.sh config/server-1.properties &
