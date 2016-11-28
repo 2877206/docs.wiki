@@ -28,6 +28,13 @@ http://tecadmin.net/steps-to-install-java-on-centos-5-6-or-rhel-5-6/
 # alternatives --set jar /opt/jdk1.7.0_79/bin/jar
 # alternatives --set javac /opt/jdk1.7.0_79/bin/javac
 
+
+
+You also need to setup the "JAVA_HOME" and "JRE_HOME" environment variables:
+
+sudo vi /etc/profile
+Append the following lines to the original content of the file:
+
 # export JAVA_HOME=/opt/jdk1.7.0_79
 
 # export JRE_HOME=/opt/jdk1.7.0_79/jre
