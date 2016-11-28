@@ -560,3 +560,8 @@ systemctl status kibana
 # 删除服务
 
 $ sudo service nxlog stop $ sudo chkconfig --del nxlog
+
+
+# 查看服务
+
+chkconfig --list
