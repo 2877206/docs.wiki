@@ -327,6 +327,9 @@ $ sudo systemctl daemon-reload
 $ sudo systemctl enable mongod.service
 $ sudo systemctl start mongod.service
 
+yum -y install install nano vim wget curl net-tools isof zip unzip
+
+
 
 *  [yum 安装 remi](http://www.ttlsa.com/yum/linux-remi-repository/ )
 
