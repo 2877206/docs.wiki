@@ -506,3 +506,21 @@ Activate the Sidecar as a system service:
 
 $ sudo graylog-collector-sidecar -service install
 $ sudo systemctl start collector-sidecar
+
+
+
+# 挂载光驱
+执行下列命令新建cdrom挂载目录
+mkdir /mnt/cdrom
+挂载光驱
+mount /dev/cdrom /mnt/cdrom
+
+
+# 安装VMWare-tools
+[root@CentOS /]# yum install perl
+[root@CentOS /]# cd /mnt/cdrom
+[root@CentOS /]# cp VMwareTools-9.10.5-2981885.tar.gz /tmp
+[root@CentOS /]# cd /tmp
+[root@CentOS tmp]# tar zxpf VMwareTools-9.10.5-2981885.tar.gz
+[root@CentOS tmp]# cd vmware-tools-distrib
+[root@CentOS vmware-tools-distrib]# ./vmware-install.pl
