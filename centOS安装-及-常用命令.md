@@ -517,10 +517,15 @@ mount /dev/cdrom /mnt/cdrom
 
 
 # 安装VMWare-tools
-[root@CentOS /]# yum install perl
+[root@CentOS /]# yum groupinstall "Perl Support"
+
+
 [root@CentOS /]# cd /mnt/cdrom
 [root@CentOS /]# cp VMwareTools-9.10.5-2981885.tar.gz /tmp
 [root@CentOS /]# cd /tmp
 [root@CentOS tmp]# tar zxpf VMwareTools-9.10.5-2981885.tar.gz
 [root@CentOS tmp]# cd vmware-tools-distrib
 [root@CentOS vmware-tools-distrib]# ./vmware-install.pl
+
+或者
+`# yum -y install open-vm-tools`
