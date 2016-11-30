@@ -480,13 +480,15 @@ yum install nmap-ncat.x86_64
 
 
 # nxlog service
-cat > /etc/systemd/system/nxlog.service <<EOF 
-[Service] 
-ExecStart=/usr/bin/nxlog
+rpm 安装。
 
-[Install] 
-WantedBy=multi-user.target 
-EOF
+`cat > /etc/systemd/system/nxlog.service <<EOF `
+`[Service] `
+`ExecStart=/usr/bin/nxlog`
+
+`[Install] `
+`WantedBy=multi-user.target `
+`EOF`
 
 `systemctl enable nxlog`
 
@@ -499,16 +501,16 @@ EOF
 CentOS
 The same on a RedHat based system:
 
-$ sudo service nxlog stop
-$ sudo chkconfig --del nxlog
-$ sudo gpasswd -a nxlog root
-$ sudo chown -R nxlog.nxlog /var/spool/collector-sidecar/nxlog
+`$ sudo service nxlog stop`
+`$ sudo chkconfig --del nxlog`
+`$ sudo gpasswd -a nxlog root`
+`$ sudo chown -R nxlog.nxlog /var/spool/collector-sidecar/nxlog`
 
-$ sudo rpm -i collector-sidecar-0.0.9-1.x86_64.rpm
-Activate the Sidecar as a system service:
+`$ sudo rpm -i collector-sidecar-0.0.9-1.x86_64.rpm`
+`Activate the Sidecar as a system service:`
 
-$ sudo graylog-collector-sidecar -service install
-$ sudo systemctl start collector-sidecar
+`$ sudo graylog-collector-sidecar -service install`
+`$ sudo systemctl start collector-sidecar`
 
 
 
