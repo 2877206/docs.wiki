@@ -356,3 +356,18 @@ if __name__ == "__main__":
 
 log4j
 https://marketplace.graylog.org/addons/a3c8bbdf-6b47-43fe-8298-f259db85fc59
+
+
+
+
+日志采集方案：
+
+1.应用使用log4j将异常及其他信息，输出到日志文件。
+
+2.nxlog等监听并提交日志到graylog。
+
+3.生产环境/测试环境相同方案。
+
+4.log4j可直接输出到kafka，但kafka故障时，log4j会等待超时，影响应用响应客户端。
+
+5.log4j可直接输出到graylog，
