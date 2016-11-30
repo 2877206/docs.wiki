@@ -136,3 +136,16 @@ log4j2与slf4j集成
             `</dependency>`
 
 ## 3.获取Logger
+
+`// log4j2方式`
+`private static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager.getLogger(Logstrap.class);`
+
+`// slf4j方式`
+`private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(LoggerFactory.class);`
+
+
+## 4.kafka
+
+监听Kafka：
+
+`bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic log-test --from-beginning`
