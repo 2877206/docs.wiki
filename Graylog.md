@@ -360,14 +360,21 @@ https://marketplace.graylog.org/addons/a3c8bbdf-6b47-43fe-8298-f259db85fc59
 
 
 
-日志采集方案：
+日志采集方案1：日志文件->(kafka)->Graylog。
 
 1.应用使用log4j将异常及其他信息，输出到日志文件。
 
-2.nxlog等监听并提交日志到graylog。
+2.nxlog等监听并提交到kafka，再由graylog由kafka取回（首选）。或者nxlog等监听并直接提交日志到graylog。
 
-3.生产环境/测试环境相同方案。
 
-4.log4j可直接输出到kafka，但kafka故障时，log4j会等待超时，影响应用响应客户端。
+日志采集方案2：log4j->kafka/Graylog。
 
-5.log4j可直接输出到graylog，
+1.应用使用log4j kafka appender将异常及其他信息，直接输出到kafka，由graylog从kafka取回（首选）。
+
+2.或者使用gelf插件直接提交日志到graylog。
+
+注意：
+
+log4j可直接输出到kafka，但kafka故障时，log4j会等待超时，影响应用响应。使用异步方式，会丢失数据。
+
+生产环境和测试环境应使用相同方案。
