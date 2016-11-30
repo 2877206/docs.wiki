@@ -1,3 +1,16 @@
+# 方案简介：
+
+### 使用Log4j2输出日志；
+
+### 日志输出到本地和Kafka；
+
+### Graylog由Kafka读取日志；
+
+### 开发人员通过Graylog搜索、读取日志。
+
+
+
+
 ## 1.log4j2.xml
 
 `<?xml version="1.0" encoding="UTF-8"?>`
