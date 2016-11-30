@@ -421,20 +421,22 @@ https://mos.meituan.com/library/32/how-to-install-kafka-on-centos7/
 
 功能验证
 
-1.启动Zookeeper
+### 1.启动Zookeeper
 
 使用安装包中的脚本启动单节点Zookeeper 实例：
 
 bin/zookeeper-server-start.sh -daemon config/zookeeper.properties
 [2015-10-26 04:26:59,585] INFO Reading configuration from: config/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)....
-2.启动Kafka 服务
+
+### 2.启动Kafka 服务
 
 使用kafka-server-start.sh 启动kafka 服务：
 
 bin/kafka-server-start.sh config/server.properties
 [2015-10-26 04:28:56,115] INFO Verifying properties (kafka.utils.VerifiableProperties)
 [2015-10-26 04:28:56,141] INFO Property broker.id is overridden to 0 (kafka.utils.VerifiableProperties)
-3.创建topic
+
+### 3.创建topic
 
 使用kafka-topics.sh 创建单分区单副本的topic test：
 
@@ -443,14 +445,16 @@ bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 -
 
 bin/kafka-topics.sh --list --zookeeper localhost:2181
 test
-4.产生消息
+
+### 4.产生消息
 
 使用kafka-console-producer.sh 发送消息：
 
 bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test 
 Hello world！
 Hello Kafka！
-5.消费消息
+
+### 5.消费消息
 
 使用kafka-console-consumer.sh 接收消息并在终端打印：
 
@@ -463,12 +467,14 @@ Hello Kafka!
 利用单节点部署多个broker。 不同的broker 设置不同的 id，监听端口及日志目录。 例如：
 
 cp config/server.properties config/server-1.properties 
+
 编辑配置：
 
 config/server-1.properties:
     broker.id=1
     port=9093
     log.dir=/tmp/kafka-logs-1
+
 启动Kafka服务：
 
 bin/kafka-server-start.sh config/server-1.properties &
