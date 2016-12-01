@@ -26,6 +26,9 @@ export PATH=$M2_HOME:$PATH
 
 # GRANT ALL PRIVILEGES ON *.* TO 'root'@'192.168.100.%' IDENTIFIED BY 'password' WITH GRANT OPTION;
 
+# flush privileges;
+
+
 # Apache2
 yum -y install httpd
 systemctl start httpd.service
