@@ -625,3 +625,30 @@ chkconfig --list
 Use the command below to update your system to the latest stable status:
 
 sudo yum update -y && sudo reboot
+
+
+
+# 修改时间
+
+## 一、修正时区
+
+`rm -rf /etc/localtime    #删除当前默认时区www.kwx.gd`
+`ln -s /usr/share/zoneinfo/Asia/Shanghai /etc/localtime `
+
+#复制替换默认时区为上海
+
+SSH执行以上命令，将VPS时区修改为中国上海的时区，当然，也可以设置中国香港或北京的时间。
+
+
+## 二、手动修正时间
+
+`date -s '09:16:00 2013-01-21' `
+
+使用“date”命令，修改时间和日期为2013年1月21日，时间是上午9点16分0秒。
+
+
+## 三、时间自动同步和校正
+
+`yum install -y ntp        #安装时间同步服务（组件）`
+`ntpdate us.pool.ntp.org   #设置同步服务器`
+`date                      #查看当前时间www.kwx.gd`
