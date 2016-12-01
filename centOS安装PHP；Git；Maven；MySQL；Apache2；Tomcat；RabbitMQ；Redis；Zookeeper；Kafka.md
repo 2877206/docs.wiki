@@ -24,6 +24,8 @@ export PATH=$M2_HOME:$PATH
 # systemctl enable mariadb.service
 # mysql_secure_installation
 
+# GRANT ALL PRIVILEGES ON *.* TO 'root'@'192.168.100.%' IDENTIFIED BY 'password' WITH GRANT OPTION;
+
 # Apache2
 yum -y install httpd
 systemctl start httpd.service
