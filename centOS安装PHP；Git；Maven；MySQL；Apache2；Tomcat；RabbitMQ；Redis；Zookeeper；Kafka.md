@@ -29,6 +29,30 @@ export PATH=$M2_HOME:$PATH
 # flush privileges;
 
 
+mysql>GRANT ALL PRIVILEGES ON *.* TO 'root'@'%'WITH GRANT OPTION 
+
+　　//赋予任何主机访问数据的权限 
+
+       例如，你想myuser使用mypassword从任何主机连接到mysql服务器的话。 
+
+　　GRANT ALL PRIVILEGES ON *.* TO 'myuser'@'%'IDENTIFIED BY 'mypassword' WITH GRANT OPTION; 
+
+　　如果你想允许用户myuser从ip为192.168.1.6的主机连接到mysql服务器，并使用mypassword作为密码 
+
+　　GRANT ALL PRIVILEGES ON *.* TO 'myuser'@'192.168.1.3'IDENTIFIED BY 'mypassword' WITH GRANT OPTION; 
+
+
+mysql> use mysql;
+Database changed
+mysql> select host,user,password from user;
++-----------+------+-------------------------------------------+
+| host      | user | password                                  |
++-----------+------+-------------------------------------------+
+| localhost | root | *81F5E21E35407D884A6CD4A731AEBFB6AF209E1B |
++-----------+------+-------------------------------------------+
+
+
+
 # Apache2
 yum -y install httpd
 systemctl start httpd.service
