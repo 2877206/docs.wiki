@@ -11,6 +11,7 @@ SecurityManager：即所有Subject的管理者，这是Shiro框架的核心组�
 Realms：Realms则是用户的信息认证器和用户的权限人证器，我们需要自己来实现Realms来自定义的管理我们自己系统内部的权限规则。
 
 
+
 ## 3、Authentication 和 Authorization
 
 在shiro的用户权限认证过程中其通过两个方法来实现：
@@ -18,6 +19,7 @@ Realms：Realms则是用户的信息认证器和用户的权限人证器，我�
 ### 3.1、Authentication：是验证用户身份的过程。
 
 ### 3.2、Authorization：是授权访问控制，用于对用户进行的操作进行人证授权，证明该用户是否允许进行当前操作，如访问某个链接，某个资源文件等。
+
 
 
 
