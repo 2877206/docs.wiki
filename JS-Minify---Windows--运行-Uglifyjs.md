@@ -50,3 +50,34 @@ start uglifyjs app\controllers\bbbCtrl.js -mt sort -c  -o     app\controllers\bb
 start uglifyjs app\controllers\aaaCtrl.js -mt sort -c -e -o app\controllers\aaaCtrl.ug.js
 
 
+
+### **Windows通过Node.js 运行uglifyjs**
+
+http://www.cnblogs.com/sorex/archive/2011/12/14/2287635.html
+
+修改配置
+
+上述安装后自动生成的配置文件是不可直接使用的，我们需要手工去修改。
+
+打开C:\Users\Administrator\AppData\Roaming\npm\uglifyjs.cmd
+
+内容为：
+
+:: Created by npm, please don't edit manually.
+"%~dp0\.\node_modules\uglify-js\bin\uglifyjs"   %*
+修改为：
+
+:: Created by npm, please don't edit manually.
+@IF EXIST "%~dp0"\"node.exe" (
+  "%~dp0"\"node.exe"  "%~dp0\.\node_modules\uglify-js\bin\uglifyjs" %*
+) ELSE (
+  node  "%~dp0\.\node_modules\uglify-js\bin\uglifyjs" %*
+)
+五、使用uglifyjs对javascript进行压缩美化
+
+压缩：
+
+uglifyjs f.js > f.min.js
+美化：
+
+uglifyjs -b f.min.js > f.b.js
