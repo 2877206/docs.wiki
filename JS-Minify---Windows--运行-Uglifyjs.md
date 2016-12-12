@@ -81,3 +81,8 @@ uglifyjs f.js > f.min.js
 美化：
 
 uglifyjs -b f.min.js > f.b.js
+
+
+## 安装、压缩
+
+http://www.zhangxinxu.com/wordpress/2013/01/uglifyjs-compress-js/
