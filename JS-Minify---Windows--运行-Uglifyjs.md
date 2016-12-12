@@ -48,3 +48,5 @@ start uglifyjs app\main.js -mt sort -c -e -o app\main.ug.js
 start uglifyjs app\lib.js -mt sort -c -e -r myfunctionname -o app\lib.ug.js
 start uglifyjs app\controllers\bbbCtrl.js -mt sort -c  -o     app\controllers\bbbCtrl.ug.js
 start uglifyjs app\controllers\aaaCtrl.js -mt sort -c -e -o app\controllers\aaaCtrl.ug.js
+
+
