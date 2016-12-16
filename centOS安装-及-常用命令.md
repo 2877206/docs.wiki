@@ -652,3 +652,10 @@ SSH执行以上命令，将VPS时区修改为中国上海的时区，当然，�
 `yum install -y ntp        #安装时间同步服务（组件）`
 `ntpdate us.pool.ntp.org   #设置同步服务器`
 `date                      #查看当前时间www.kwx.gd`
+
+
+如果是使用root用户上去，要修改sshd服务的配置：
+/etc/ssh/sshd_config 文件
+PermitRootLogin no
+改成
+PermitRootLogin yes
