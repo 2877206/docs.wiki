@@ -5,6 +5,20 @@ https://www.howtoforge.com/apache_php_mysql_on_centos_7_lamp
 
 https://www.liquidweb.com/kb/how-to-install-pip-on-centos-7/
 
+Option #1: Install Pip with Yum, Step #1: Add the EPEL Repository
+Pip is part of Extra Packages for Enterprise Linux (EPEL), which is a community repository of non-standard packages for the RHEL distribution. First, we’ll install the EPEL repository:
+
+rpm -iUvh http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+
+Option #1: Install Pip with Yum, Step #2: The Installation
+As a matter of best practice we’ll update our packages:
+
+yum -y update
+
+Then let’s install python-pip and any required packages:
+
+yum -y install python-pip
+
 
 # Git
 #　yum install git
