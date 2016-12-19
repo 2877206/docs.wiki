@@ -1,5 +1,11 @@
 https://www.howtoforge.com/apache_php_mysql_on_centos_7_lamp
 
+
+## Python
+
+https://www.liquidweb.com/kb/how-to-install-pip-on-centos-7/
+
+
 # Git
 #　yum install git
 
