@@ -378,3 +378,110 @@ https://marketplace.graylog.org/addons/a3c8bbdf-6b47-43fe-8298-f259db85fc59
 log4j可直接输出到kafka，但kafka故障时，log4j会等待超时，影响应用响应。使用异步方式，会丢失数据。
 
 生产环境和测试环境应使用相同方案。
+
+
+
+
+
+
+
+问题：
+####elasticsearch
+[2016-11-24 14:03:54,625][WARN ][discovery.zen            ] [elasticsearch-node-1] 
+failed to validate incoming join request from node 
+[{graylog-101c3f0e-4d20-4b1a-b985-ae36cfa39754}
+{MWjq9_SXSrS0me3-4lsSmA}
+{192.168.252.129}
+{192.168.252.129:9350}
+{client=true, data=false, master=false}]
+
+
+
+###graylog
+2016-11-24T14:02:45.358+08:00 INFO  [zen] [graylog-101c3f0e-4d20-4b1a-b985-ae36cfa39754] 
+failed to send join request to master [{elasticsearch-node-1}{iBn7tmvUQeiVEWIZIb0Xwg}{192.168.252.129}{192.168.252.129:9300}{master=true}], 
+reason [RemoteTransportException[[elasticsearch-node-1][192.168.252.129:9300][internal:discovery/zen/join]]; 
+nested: IllegalStateException[failure when sending a validation request to node]; 
+nested: RemoteTransportException[[graylog-101c3f0e-4d20-4b1a-b985-ae36cfa39754][192.168.252.129:9350][internal:discovery/zen/join/validate]]; 
+nested: IllegalArgumentException[No custom metadata prototype registered for type [licenses], node like missing plugins]; ]
+
+
+
+解决：https://github.com/Graylog2/graylog2-server/issues/2286
+# cp -R /usr/share/elasticsearch/plugins /usr/share/graylog-server/els.plugins
+# cd /usr/share/graylog-server/els.plugins
+
+# cd license
+# rm license*.jar
+
+# wget https://maven.elasticsearch.org/public-releases/org/elasticsearch/plugin/license/2.3.5/license-2.3.5.jar
+# wget https://maven.elasticsearch.org/releases/org/elasticsearch/license-plugin-api/2.3.5/license-plugin-api-2.3.5.jar
+# wget https://maven.elasticsearch.org/releases/org/elasticsearch/license-core/2.3.5/license-core-2.3.5.jar
+
+# vi plugin-descriptor.properties
+version=2.3.5
+elasticsearch.version=2.3.5
+
+
+# cd marvel-agent
+# rm marvel-agent-*.jar
+# wget https://maven.elasticsearch.org/public-releases/org/elasticsearch/plugin/marvel-agent/2.3.5/marvel-agent-2.3.5.jar
+
+# vi plugin-descriptor.properties
+version=2.3.5
+elasticsearch.version=2.3.5
+
+
+# vi /etc/graylog/server/server.conf
+uncomment elasticsearch_config_file = /etc/graylog/server/elasticsearch.yml
+# cp /etc/elasticsearch/elasticsearch.yml /etc/graylog/server/elasticsearch.yml
+
+# vi elasticsearch.yml
+change the following:
+
+node.name: graylog-nodexx
+path.plugins: /usr/share/graylog-server/els.plugins
+node.master: false
+node.data: false
+bootstrap.mlockall: false
+
+# chmod 755 /etc/graylog/server/elasticsearch.yml
+
+
+restart graylog-server and watch the logfile
+
+
+问题：
+org.elasticsearch.cluster.block.ClusterBlockException: blocked by: [SERVICE_UNAVAILABLE/1/state not recovered / initialized]
+
+解决：
+
+
+
+
+
+
+
+
+I got the setup to run with the following additions -
+
+# /etc/elasticsearch/elasticsearch.yml
+cluster.name: graylog2
+node.master: true
+node.data: true
+bootstrap.mlockall: true
+ES_HEAP_SIZE: 8192 (@ 16GB memory)
+discovery.zen.ping.multicast.enabled: false
+discovery.zen.ping.unicasts.hosts: [“127.0.0.1”, "SERVER IP"]
+
+# /etc/graylog2.conf
+elasticsearch_discovery_zen_ping_multicast_enabled = false
+elasticsearch_discovery_zen_ping_unicast_hosts = IP_ARR:9300
+
+#vi /etc/security/limits.conf
+# allow user 'elasticsearch' mlockall
+elasticsearch soft memlock unlimited
+elasticsearch hard memlock unlimited
+
+
+http://192.168.252.129:9200/_cat/nodes
