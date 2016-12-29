@@ -527,3 +527,23 @@ config/server-1.properties:
 启动Kafka服务：
 
 bin/kafka-server-start.sh config/server-1.properties &
+
+
+启动Kafka服务：
+
+bin/zookeeper-server-start.sh -daemon config/zookeeper.properties
+
+
+增加服务：
+
+cat > /etc/systemd/system/kafka.service <<EOF
+
+[Service]
+
+ExecStart=/usr/local/kibana/bin/kibana
+
+[Install]
+
+WantedBy=multi-user.target
+
+EOF
