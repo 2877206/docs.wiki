@@ -6,9 +6,10 @@
 VMWare还推出了vmware-vdiskmanager工具，也能Shrink虚拟磁盘。在Guest操作系统为Linux时，单独用此工具没有什么效果。需要先在Guest系统中把未使用的 空间清零，在使用vmware-vdiskmanager，效果比较好。可以通过以下步骤有些缩小虚拟磁盘。
 
 
-    1、`cat /dev/zero > zero.fill;sync;sleep 1;sync;rm -f zero.fill`
+    1、 在Shell中运行以上命令，能对未使用空间清零。
 
-         在Shell中运行以上命令，能对未使用空间清零。
+`cat /dev/zero > zero.fill;sync;sleep 1;sync;rm -f zero.fill`
+        
 
     2、关闭Guest操作系统，进入VMWare安装目录运行：
 
