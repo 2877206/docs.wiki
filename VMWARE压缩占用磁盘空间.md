@@ -10,11 +10,10 @@ VMWare还推出了vmware-vdiskmanager工具，也能Shrink虚拟磁盘。在Gues
 
 `cat /dev/zero > zero.fill;sync;sleep 1;sync;rm -f zero.fill`
         
-
     2、关闭Guest操作系统，进入VMWare安装目录运行：
 
-         `vmware-vdiskmanager.exe -k f:/vmware/Fedora11/Fedora11.vmdk`
+`vmware-vdiskmanager.exe -k f:/vmware/Fedora11/Fedora11.vmdk`
 
-         就可以有效缩小虚拟磁盘的大小，基本达到你用了多少占用多少的效果。
+就可以有效缩小虚拟磁盘的大小，基本达到你用了多少占用多少的效果。
 
-    用此方法分别对Guest系统为Fedora11和OpenSolaris10的VMDK文件进行Shrink，效果明显。
+用此方法分别对Guest系统为Fedora11和OpenSolaris10的VMDK文件进行Shrink，效果明显。
