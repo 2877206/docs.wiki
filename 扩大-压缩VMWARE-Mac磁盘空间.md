@@ -1,18 +1,31 @@
 [靠谱方案原文](https://communities.vmware.com/thread/95292)
 
 `C:\Program Files (x86)\VMware\VMware Workstation>vmware-vdiskmanager.exe -d "F:\`
+
 `VM\CentOS 6.3 x64\CentOS-6.3-64bit\CentOS-6.3-64bit.vmdk"`
+
 `Defragmentation completed successfully.`
+
 `C:\Program Files (x86)\VMware\VMware Workstation>vmware-vdiskmanager.exe -r "F:\`
+
 `VM\CentOS 6.3 x64\CentOS-6.3-64bit\CentOS-6.3-64bit.vmdk" -t 0 "F:\VM\CentOS 6.3`
+
 `x64\CentOS-6.3-64bit\CentOS-6.3-64bit-Growable.vmdk"`
+
 `Creating disk 'F:\VM\CentOS 6.3 x64\CentOS-6.3-64bit\CentOS-6.3-64bit-Growable.v`
+
 `mdk'`
+
   `Convert: 100% done.`
+
 `Virtual disk conversion successful.`
+
 `C:\Program Files (x86)\VMware\VMware Workstation>vmware-vdiskmanager.exe -k "F:\`
+
 `VM\CentOS 6.3 x64\CentOS-6.3-64bit\CentOS-6.3-64bit-Growable.vmdk"`
+
   `Shrink: 100% done.`
+
 `Shrink completed successfully.`
 
 
