@@ -366,11 +366,18 @@ Let's reconnect to the original master server. On the slave server, log in to Re
 If you run the INFO command again, you should see we have returned to the original setup.
 
 # RabbitMQ
-https://www.unixmen.com/install-rabbitmq-server-centos-7/
+1.http://www.unixmen.com/install-erlang-elixir-centos-7/
+2.https://www.unixmen.com/install-rabbitmq-server-centos-7/
+
 yum install erlang
 rpm --import https://www.rabbitmq.com/rabbitmq-release-signing-key.asc
 yum install rabbitmq-server
 Port Access
+
+
+
+
+
 
 SELinux and similar mechanisms may prevent RabbitMQ from binding to a port. When that happens, RabbitMQ will fail to start. Make sure the following ports can be opened:
 防火墙添加端口：
@@ -547,3 +554,6 @@ ExecStart=/usr/local/kibana/bin/kibana
 WantedBy=multi-user.target
 
 EOF
+
+
+
