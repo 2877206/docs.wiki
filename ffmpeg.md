@@ -1,0 +1,1 @@
+[ffmpeg 入门 ](http://einverne.github.io/post/2015/12/ffmpeg-first.html)
