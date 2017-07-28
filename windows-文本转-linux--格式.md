@@ -1,0 +1,1 @@
+cat resin-web.xml | tr -s "\r\n" "\n" > resin-web.xml.linux
