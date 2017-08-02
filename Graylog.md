@@ -485,3 +485,9 @@ elasticsearch hard memlock unlimited
 
 
 http://192.168.252.129:9200/_cat/nodes
+
+
+
+graylog各种日志采集方式总结和验证。log4j2、 java代码、kafka、nginx。
+log4j可能存在占用连接等待问题（graylog故障）。
+kafka更为理想。
