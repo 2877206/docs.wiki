@@ -503,3 +503,19 @@ kafka更为理想。
 > -rw-r--r-- 1 root root  49 May 26 05:22 listen.conf
 > [root@centos7-21 rsyslog.d]# more listen.conf
 
+### 多行处理
+
+http://docs.graylog.org/en/2.1/pages/collector.html
+
+#### graylog-collector 
+
+inputs {
+graylog-server-logs {
+type = "file"
+path = "/var/log/graylog-server/server.log"
+content-splitter = "PATTERN"
+content-splitter-pattern = "^\d{4}-\d{2}-\d{2}T" // Make sure to escape the \ character!
+}
+}
+
+####logstash-gelf
