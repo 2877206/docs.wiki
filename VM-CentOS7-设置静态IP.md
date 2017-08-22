@@ -1,12 +1,12 @@
-1.通过VMWare，编辑->网络设置，取消DHCP，并查看网关地址。
+## 1.通过VMWare，编辑->网络设置，取消DHCP，并查看网关地址。
 
-2.进入centos，设置静态ip。
+## 2.进入centos，设置静态ip。
 
 http://blog.csdn.net/johnnycode/article/details/40624403
 
-三个配置文件：
+### 三个配置文件：
 
-/etc/sysconfig/network
+### /etc/sysconfig/network
 
 `NETWORKING=yes`
 
@@ -15,7 +15,7 @@ http://blog.csdn.net/johnnycode/article/details/40624403
 `GATEWAY=192.168.252.2`
 
 
-/etc/sysconfig/network-scripts/ifcfg-eth0
+### /etc/sysconfig/network-scripts/ifcfg-eth0
 
 修改和添加：
 
@@ -32,6 +32,6 @@ http://blog.csdn.net/johnnycode/article/details/40624403
 `DNS1=192.168.129.2`
 
 
-/etc/resolv.conf：
+### /etc/resolv.conf：
 
 nameserver 192.168.129.2
