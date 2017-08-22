@@ -491,3 +491,15 @@ http://192.168.252.129:9200/_cat/nodes
 graylog各种日志采集方式总结和验证。log4j2、 java代码、kafka、nginx。
 log4j可能存在占用连接等待问题（graylog故障）。
 kafka更为理想。
+
+
+
+### rsyslog
+> [root@centos7-21 rsyslog.d]# pwd
+> /etc/rsyslog.d
+> [root@centos7-21 rsyslog.d]# ll
+> total 8
+> -rw-r--r-- 1 root root 161 Nov 23  2016 graylog.conf
+> -rw-r--r-- 1 root root  49 May 26 05:22 listen.conf
+> [root@centos7-21 rsyslog.d]# more listen.conf
+
