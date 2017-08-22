@@ -9,7 +9,9 @@ http://blog.csdn.net/johnnycode/article/details/40624403
 /etc/sysconfig/network
 
 `NETWORKING=yes`
+
 `HOSTNAME=localhost.localdomain`
+
 `GATEWAY=192.168.252.2`
 
 
@@ -18,10 +20,15 @@ http://blog.csdn.net/johnnycode/article/details/40624403
 修改和添加：
 
 `#BOOTPROTO="dhcp"`
+
 `BOOTPROTO="static"`
+
 `IPADDR=192.168.129.129`
+
 `NETMASK=255.255.255.0`
+
 `IPV6INIT="no"`
+
 `DNS1=192.168.129.2`
 
 
