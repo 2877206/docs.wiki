@@ -23,15 +23,15 @@ http://blog.csdn.net/johnnycode/article/details/40624403
 
 `BOOTPROTO="static"`
 
-`IPADDR=192.168.129.129`
+`IPADDR=192.168.252.129`
 
 `NETMASK=255.255.255.0`
 
 `IPV6INIT="no"`
 
-`DNS1=192.168.129.2`
+`DNS1=192.168.10.3`
 
 
 ### /etc/resolv.conf：
 
-nameserver 192.168.129.2
+nameserver 192.168.10.3
