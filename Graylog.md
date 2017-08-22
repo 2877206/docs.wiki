@@ -519,3 +519,5 @@ content-splitter-pattern = "^\d{4}-\d{2}-\d{2}T" // Make sure to escape the \ ch
 }
 
 ####logstash-gelf
+
+http://grokbase.com/t/gg/graylog2/13bf6rgq4f/graylog2-rsyslog-and-apache-tomcat
