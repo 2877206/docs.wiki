@@ -518,6 +518,36 @@ content-splitter-pattern = "^\d{4}-\d{2}-\d{2}T" // Make sure to escape the \ ch
 }
 }
 
-####logstash-gelf
+#### logstash-gelf
 
 http://grokbase.com/t/gg/graylog2/13bf6rgq4f/graylog2-rsyslog-and-apache-tomcat
+
+
+
+#### test logstash
+To test your Logstash installation, run the most basic Logstash pipeline. For example:
+
+cd logstash-5.5.2
+bin/logstash -e 'input { stdin { } } output { stdout {} }'
+
+
+监控tomcat输出：
+[root@centos7-21 conf.d]# cat test.conf
+input {
+        file {
+                type => "nginx_access"
+                path => ["/var/log/nginx/access.log"]
+        }
+ file {
+                type => "tomcat7_catalina"
+                path => ["/opt/tomcat-7.0.70/logs/catalina.out"]
+        }
+}
+output {
+        gelf {
+                host => "192.168.252.129"
+                port => 33336
+        }
+}
+
+
