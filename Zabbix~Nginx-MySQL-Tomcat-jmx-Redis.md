@@ -5,6 +5,14 @@
 
 配置文件：/usr/local/etc
 
+nginx开放80端口，指向php的zabbix web程序。
+
+nginx设置开放的ip，IP变化时注意调整配置。
+
+nginx配置：/etc/nginx/conf.d/
+
+php配置：/usr/local/php /usr/local/lib/php.ini
+
 
 # web访问地址：http://localhost/zabbix/
 
