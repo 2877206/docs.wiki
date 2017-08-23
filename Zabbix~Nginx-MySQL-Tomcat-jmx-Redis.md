@@ -16,6 +16,8 @@ php配置：/usr/local/php /usr/local/lib/php.ini
 
 # web访问地址：http://localhost/zabbix/
 
+默认用户名/密码：Admin/zabbix 改为20.....
+
 
 # **Zabbix安装**
 
