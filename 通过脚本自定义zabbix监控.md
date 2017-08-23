@@ -48,4 +48,18 @@ UserParameter=online[*],i/usr/local/zabbix/script/zabbix_onlineuser.sh  $1
 /usr/local/zabbix/scripts/zabbix_onlineuser.sh 
 
 
+## 测试
+
+zabbix_get -s 192.168.252.144 -p10050 -k "online[online_1m]"
+
+
+## 配置zabbxi
+
+配置 -> 主机 -> 项目 -> 创建项目
+zabbix agent
+online[online_1m]
+
+
+
+
 
