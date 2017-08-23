@@ -20,7 +20,7 @@
 `online_user_monitor(){`
       `case $1 in`
         `online_1m)`
-            `curl -s http://................../onlinelist1m_mon.jsp |grep '^online_1min:' |awk '{print $NF}'`
+            `curl -s http://................../onlinelist1m_mon.jsp |grep '^online_1min:' |awk -F: '{print $2}'`
             `;;`
         `esac `
 `}`
