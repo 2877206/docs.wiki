@@ -18,8 +18,8 @@
 `# $Description:  ..........`
 `############################################################`
 `online_user_monitor(){`
-      `case  in`
-        `ettonline_1m)`
+      `case $1 in`
+        `online_1m)`
             `curl -s http://................../onlinelist1m_mon.jsp |grep '^online_1min:' |awk '{print $NF}'`
             `;;`
         `esac `
@@ -29,5 +29,23 @@
 
 
 # 配置zabbix，添加监控项
+## 编辑配置文件，添加监控脚本
+
+vi /usr/local/etc/zabbix_agentd.conf
+
+修改：
+
+UnsafeUserParameters=1
+
+文件底部添加：
+
+#online_user
+UserParameter=online[*],i/usr/local/zabbix/script/zabbix_onlineuser.sh  $1
+
+
+## 将脚本文件拷贝到下列地址：
+
+/usr/local/zabbix/scripts/zabbix_onlineuser.sh 
+
 
 
