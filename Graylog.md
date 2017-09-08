@@ -503,6 +503,19 @@ kafka更为理想。
 > -rw-r--r-- 1 root root  49 May 26 05:22 listen.conf
 > [root@centos7-21 rsyslog.d]# more listen.conf
 
+### 测试graylog
+任何安装nc的Linux机器上执行：
+echo `date` | nc 192.168.252.129 33336
+浏览器的http://IP_adress:9000/登录后首页 ，点击第三行绿色搜索按钮，看到一条新消息：
+Timestamp Source Message 
+2016-04-10 08:49:15.280 59.70.156.6  2016年 04月 10日 星期日 16:48:28 CST
+
+
+curl -XPOST http://IP_adress/gelf -p0 -d '{"short_message":"Hello there", "host":"example.org", "facility":"test", "_foo":"bar"}'
+
+
+
+
 ### 多行处理
 
 http://docs.graylog.org/en/2.1/pages/collector.html
