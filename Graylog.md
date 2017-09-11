@@ -536,6 +536,15 @@ content-splitter-pattern = "^\d{4}-\d{2}-\d{2}T" // Make sure to escape the \ ch
 
 http://grokbase.com/t/gg/graylog2/13bf6rgq4f/graylog2-rsyslog-and-apache-tomcat
 
+#### 添加gelf支持
+
+logstash-plugin install logstash-input-gelf
+
+
+#### logstash启动（实用配置文件）
+
+# ./bin/logstash -f ./conf/access-log.conf
+
 
 
 #### test logstash
