@@ -521,7 +521,7 @@ curl -XPOST http://IP_adress/gelf -p0 -d '{"short_message":"Hello there", "host"
 
 http://docs.graylog.org/en/2.1/pages/collector.html
 
-#### graylog-collector 
+#### 使用 graylog-collector 
 
 inputs {
 graylog-server-logs {
@@ -532,7 +532,7 @@ content-splitter-pattern = "^\d{4}-\d{2}-\d{2}T" // Make sure to escape the \ ch
 }
 }
 
-#### logstash-gelf
+#### 使用 logstash-gelf
 
 http://grokbase.com/t/gg/graylog2/13bf6rgq4f/graylog2-rsyslog-and-apache-tomcat
 
@@ -545,24 +545,35 @@ cd logstash-5.5.2
 bin/logstash -e 'input { stdin { } } output { stdout {} }'
 
 
-监控tomcat输出：
-[root@centos7-21 conf.d]# cat test.conf
+#### 收集stacktrace log-------------------------------------------------------------
+ 
 input {
         file {
                 type => "nginx_access"
                 path => ["/var/log/nginx/access.log"]
+ 
+                codec => multiline {
+                        pattern => "^\s"
+                        what => "previous"
+                }
         }
- file {
+         file {
                 type => "tomcat7_catalina"
                 path => ["/opt/tomcat-7.0.70/logs/catalina.out"]
+                 codec => multiline {
+                        pattern => "^\s"
+                        what => "previous"
+                }
         }
 }
+ 
 output {
         gelf {
-                host => "192.168.252.129"
+                host => "192.168.192.168"
                 port => 33336
         }
 }
+~
 
 
 
