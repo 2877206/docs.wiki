@@ -503,6 +503,7 @@ kafka更为理想。
 > -rw-r--r-- 1 root root  49 May 26 05:22 listen.conf
 > [root@centos7-21 rsyslog.d]# more listen.conf
 
+
 ### 测试graylog
 任何安装nc的Linux机器上执行：
 echo `date` | nc 192.168.252.129 33336
