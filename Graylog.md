@@ -564,3 +564,11 @@ output {
 }
 
 
+
+### 测试
+
+ echo `date` | nc localhost 33333
+
+配置为：
+tcp_plaintext_33333 Raw/Plaintext TCP 
+
