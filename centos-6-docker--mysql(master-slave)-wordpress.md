@@ -263,3 +263,17 @@ Master_SSL_Verify_Server_Cert: No
                  Channel_Name:
            Master_TLS_Version:
 1 row in set (0.00 sec)
+
+# wordpress 
+
+###docker run --name wordpressdb -e MYSQL_ROOT_PASSWORD=password -e MYSQL_DATABASE=wordpress -d mysql:5.7
+docker run -v /data/mysql/data:/var/lib/mysql -p 3306:3306 --name wordpressdb -e MYSQL_ROOT_PASSWORD=wordpress -e MYSQL_DATABASE=wordpress -d mariadb:latest
+
+### php
+docker run --name wordpress -v "$PWD/":/var/www/html php:5.6-apache
+
+
+### docker run -e WORDPRESS_DB_PASSWORD=wordpress -d --name wordpress --link wordpressdb:mysql  wordpress
+docker run -e WORDPRESS_DB_PASSWORD=wordpress -d --name wordpress --link wordpressdb:mysql  wordpress
+
+docker inspect id
