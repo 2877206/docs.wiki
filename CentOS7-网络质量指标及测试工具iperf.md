@@ -69,6 +69,11 @@ iftop可测量通过每一个套接字连接传输的数据；它采用的工作
 
 nethogs是一款小巧的"net top"工具，可以显示每个进程所使用的带宽，并对列表排序，将耗用带宽最多的进程排在最上面。
 
+NetHogs is not available in official RHEL/CentOS repositories, so let us add EPEL repository to install NetHogs:
+# rpm -Uhv http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
+Then install NetHogs using the command:
+ # yum install nethogs -y
+
 `# nethogs`
 
 
