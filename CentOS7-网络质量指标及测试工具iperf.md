@@ -45,6 +45,10 @@ ping的缺陷也比较明显：
 
 [CentOS下安装实时检测网络带宽的小工具bmon](http://blog.csdn.net/dieyong/article/details/46728333)
 
+wget http://www.sudu.us/Tools/bmon/rpmforge-release-0.3.6-1.el5.rf.x86_64.rpm
+
+rpm -Uhv rpmforge-release-0.3.6-1.el5.rf.i386.rpm或rpmforge-release-0.3.6-1.el5.rf.x86_64.rpm
+
 `# bmon -p eth0`
 
 随后 bmon 会显示监控界面，输入 g 打开图形监控栏，输入 d 可以开启详细模式（如果没有显示的话请放大终端窗口）。
@@ -55,6 +59,8 @@ ping的缺陷也比较明显：
 ## nload
 
 nload是一个命令行工具，让用户可以分开来监控入站流量和出站流量。它还可以绘制图表以显示入站流量和出站流量，视图比例可以调整。用起来很简单，不支持许多选项。
+
+yum install -y nload
 
 `# nload`
 
@@ -78,6 +84,8 @@ Then install NetHogs using the command:
 
 
 # iotop – 简单的类似top的I/O监控器
+
+yum -y install iotop
 
 iotop是IO实时监控器。使用它们附属的详细输入输出（IO）使用方法可以展示出你系统中每个进程线程的信息。
 
