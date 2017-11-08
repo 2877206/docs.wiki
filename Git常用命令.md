@@ -91,7 +91,19 @@ Tag：
 
 `$ git branch -m name newname`
 
+### 远程分支回退
 
+http://blog.csdn.net/fuchaosz/article/details/52170105
+
+首先要回退本地分支：
+
+git reflog
+
+git reset --hard Obfafd
+
+紧接着强制推送到远程分支：
+
+git push -f
 
 ### diff
 
