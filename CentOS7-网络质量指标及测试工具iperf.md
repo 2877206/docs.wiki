@@ -68,6 +68,7 @@ yum install -y nload
 
 iftop可测量通过每一个套接字连接传输的数据；它采用的工作方式有别于nload。iftop使用pcap库来捕获进出网络适配器的数据包，然后汇总数据包大小和数量，搞清楚总的带宽使用情况。
 
+
 `# iftop -n`
 
 
