@@ -83,6 +83,8 @@ Tag：
 
 ### 删除本地分支
 
+`git branch -D`
+
 `$ git remote prune origin`
 
 `$ git fetch -p`
