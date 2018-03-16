@@ -29,9 +29,9 @@ http://blog.csdn.net/johnnycode/article/details/40624403
 
 `IPV6INIT="no"`
 
-`DNS1=192.168.10.3`
+`DNS1=192.168.252.2`
 
 
 ### /etc/resolv.conf：
 
-nameserver 192.168.10.3
+nameserver 192.168.252.2
