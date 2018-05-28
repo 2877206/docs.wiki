@@ -67,3 +67,25 @@ postgres
 访问地址：http://localhost
 默认用户：admin
 默认密码：password
+
+
+
+
+# docker 本地配置
+name: Activate AWX Web Container
+docker_container:
+name: awx_web
+state: started
+restart_policy: unless-stopped
+image: "{{ awx_web_docker_actual_image }}"
+volumes:
+- "{{ project_data_dir }}:/var/lib/awx/projects:rw"
+
+name: Activate AWX Task Container
+docker_container:
+name: awx_task
+state: started
+restart_policy: unless-stopped
+image: "{{ awx_task_docker_actual_image }}"
+volumes:
+- "{{ project_data_dir }}:/var/lib/awx/projects:rw"
