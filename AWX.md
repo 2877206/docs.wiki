@@ -90,7 +90,7 @@ image: "{{ awx_task_docker_actual_image }}"
 volumes:
 - "{{ project_data_dir }}:/var/lib/awx/projects:rw"
 
-
+https://www.howtoforge.com/tutorial/how-to-install-ansible-awx-with-docker-on-centos/
 # 设置ssh免密登录
 ### 0.所有创建用户
 useradd ansible
