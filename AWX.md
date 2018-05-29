@@ -124,6 +124,13 @@ chmod 600 authorized_keys
 ### 6.测试
 ssh zk1.2877206.ga
 
-
+# 测试
+### 添加凭据
+### 选择机器，获取私钥
+### 点击库存，添加。
+ansible_connection: ssh
+### 添加主机
+ansible_host: 192.168.252.211
+### host页面执行命令
 
 
