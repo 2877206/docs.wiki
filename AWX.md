@@ -89,3 +89,41 @@ restart_policy: unless-stopped
 image: "{{ awx_task_docker_actual_image }}"
 volumes:
 - "{{ project_data_dir }}:/var/lib/awx/projects:rw"
+
+
+# 设置ssh免密登录
+### 0.所有创建用户
+useradd ansible
+### 1./etc/hosts
+192.168.252.211 zk1.2877206.ga
+192.168.252.212 zk2.2877206.ga
+192.168.252.213 zk3.2877206.ga
+### 2.所有生成证书：主+Client分别执行，可使用默认值。
+`# ssh-keygen`
+### 3.Copy Client公钥到主控
+su - ansible
+scp id_rsa.pub ansible@192.168.252.145:/home/ansible/id_rsa.pub.1
+cat id_rsa.pub.1 >> authorized_keys
+
+su - ansible
+scp id_rsa.pub ansible@192.168.252.145:/home/ansible/id_rsa.pub.2
+cat id_rsa.pub.2 >> authorized_keys
+
+su - ansible
+cat id_rsa.pub >> authorized_keys
+
+### 4.主控分发公钥
+su - ansible
+scp authorized_keys ansible@192.168.252.211:/home/ansible/.ssh/authorized_keys
+scp authorized_keys ansible@192.168.252.212:/home/ansible/.ssh/authorized_keys
+
+### 5.所有修改权限
+su - ansible
+chmod 600 authorized_keys
+
+### 6.测试
+ssh zk1.2877206.ga
+
+
+
+
