@@ -92,41 +92,25 @@ volumes:
 
 https://www.howtoforge.com/tutorial/how-to-install-ansible-awx-with-docker-on-centos/
 # 设置ssh免密登录
-### 0.所有创建用户
+### 0.所有机器创建用户
 useradd ansible
 
 [root@awx ~]# visudo
 ansible ALL=(ALL) NOPASSWD: ALL
 
 ### 1./etc/hosts
-192.168.252.211 zk1.2877206.ga
-192.168.252.212 zk2.2877206.ga
-192.168.252.213 zk3.2877206.ga
-### 2.所有生成证书：主+Client分别执行，可使用默认值。
+192.168.252.211 zk1.ga
+192.168.252.212 zk2.ga
+192.168.252.213 zk3.ga
+
+### 2.主控生成证书：可使用默认值。
 `# ssh-keygen`
-### 3.Copy Client公钥到主控
-su - ansible
-scp id_rsa.pub ansible@192.168.252.145:/home/ansible/id_rsa.pub.1
-cat id_rsa.pub.1 >> authorized_keys
 
-su - ansible
-scp id_rsa.pub ansible@192.168.252.145:/home/ansible/id_rsa.pub.2
-cat id_rsa.pub.2 >> authorized_keys
-
-su - ansible
-cat id_rsa.pub >> authorized_keys
-
-### 4.主控分发公钥
-su - ansible
-scp authorized_keys ansible@192.168.252.211:/home/ansible/.ssh/authorized_keys
-scp authorized_keys ansible@192.168.252.212:/home/ansible/.ssh/authorized_keys
-
-### 5.所有修改权限
-su - ansible
-chmod 600 authorized_keys
+### 3.Copy公钥到客户机
+ssh-copy-id -i id_rsa.pub root@zk2.ga -f
 
 ### 6.测试
-ssh zk1.2877206.ga
+ssh zk1.ga
 
 # 测试
 ### 添加凭据
