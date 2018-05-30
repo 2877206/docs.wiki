@@ -124,3 +124,9 @@ ansible_host: 192.168.252.211
 ### host页面执行命令
 
 
+# ansible cmdb
+http://ansible-cmdb.readthedocs.io/en/latest/usage/
+Github地址： https://github.com/fboender/ansible-cmdb
+
+# ansible inventory
+https://github.com/ansible/ansible/tree/devel/contrib/inventory
