@@ -97,8 +97,9 @@ https://blog.csdn.net/wanglei_storage/article/details/52853034
 ### 0.所有机器创建用户
 useradd ansible
 
-[root@awx ~]# visudo
-ansible ALL=(ALL) NOPASSWD: ALL
+ssh-keygen -t rsa 
+
+[root@awx ~]# visudo ansible ALL=(ALL) NOPASSWD: ALL
 
 ### 1./etc/hosts
 192.168.252.211 zk1.ga
