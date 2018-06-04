@@ -14,7 +14,9 @@ wget http://archive.cloudera.com/cm5/installer/5.14.3/cloudera-manager-installer
  chmod u+x cloudera-manager-installer.bin
 ./cloudera-manager-installer.bin
 
-提前下载安装包：
-http://archive.cloudera.com/cm5/redhat/7/x86_64/cm/5.14.3/RPMS/x86_64/oracle-j2sdk1.7-1.7.0+update67-1.x86_64.rpm
+
+
+# 本地安装
+https://blog.csdn.net/chenhai201/article/details/78856007
 
 
