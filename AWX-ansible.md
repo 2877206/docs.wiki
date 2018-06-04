@@ -164,3 +164,10 @@ ansible-cmdb -t sql -i hosts out/
 
 # ansible inventory
 https://github.com/ansible/ansible/tree/devel/contrib/inventory
+
+
+# ansible 命令和模块
+### 复制文件
+ansible client.wyp.com -m copy -a "src=/etc/ansible  dest=/tmp/ansibletest owner=root group=root mode=0755"
+ansible testhost -m copy -a "src=/etc/passwd dest=/tmp/123/1.txt"
+
