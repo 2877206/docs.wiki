@@ -20,3 +20,5 @@ wget http://archive.cloudera.com/cm5/installer/5.14.3/cloudera-manager-installer
 https://blog.csdn.net/chenhai201/article/details/78856007
 
 
+# 重启
+http://www.cnblogs.com/crazysquirrel/p/7522312.html
