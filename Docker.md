@@ -1,23 +1,23 @@
 # 制作pinpoint镜像
-1.模板
+### 1.模板
 
 https://github.com/2877206/public-common-docker-pinpoint_oraclejdk8.git
 
-2.生成Image（LYW）
+### 2.生成Image（LYW）
 `**docker build -t pinpoint1.6.2-oraclejdk8 .**`
 **docker tag **pinpoint1.6.2-oraclejdk8 hub.lyw.com/lib/pinpoint1.6.2-oraclejdk8:1.0
 **docker push **hub.lyw.com/lib/pinpoint1.6.2-oraclejdk8:1.0
 
-3.项目生成Image
+### 3.项目生成Image
 `**docker build -t admin-docker .**`
 
-4.项目运行
+### 4.项目运行
 docker：
 **docker run -it -p 9001:9001 **-e APPLICATION=app -e ENV=test -e PINPOINT_PROFILER_COLLECTOR_IP=192.168.11.187 admin-docker:latest
 
 
 # ubuntu
-## 防火墙
+### 防火墙
 
 
 有一个image为aaa的将启动为容器名为bbb的且在容器内需要使用iptables功能，可以使用–privileged=true来进行开启，如：
