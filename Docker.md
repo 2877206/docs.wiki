@@ -16,7 +16,7 @@ docker：
 **docker run -it -p 9001:9001 **-e APPLICATION=app -e ENV=test -e PINPOINT_PROFILER_COLLECTOR_IP=192.168.11.187 admin-docker:latest
 
 
-# Ubuntu
+# Ubuntu 镜像
 ### 1.防火墙
 
 
