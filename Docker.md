@@ -16,8 +16,8 @@ docker：
 **docker run -it -p 9001:9001 **-e APPLICATION=app -e ENV=test -e PINPOINT_PROFILER_COLLECTOR_IP=192.168.11.187 admin-docker:latest
 
 
-# ubuntu
-### 防火墙
+# Ubuntu
+### 1.防火墙
 
 
 有一个image为aaa的将启动为容器名为bbb的且在容器内需要使用iptables功能，可以使用–privileged=true来进行开启，如：
