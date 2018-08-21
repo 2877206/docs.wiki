@@ -1,3 +1,9 @@
+### 路由问题
+route -n
+sudo route del -net 0.0.0.0 enp0s8
+sudo route del -net 158.69.0.0 enp0s3
+## sudo route add default gw 10.0.0.1 eth0
+
 https://blog.csdn.net/vevenlcf/article/details/48026965
 
 使用下面的 route 命令可以查看 Linux 内核路由表。
